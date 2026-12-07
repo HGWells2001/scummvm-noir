@@ -22,7 +22,7 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere al frame 93 di `JO001002.DIR`, ottenuto con `devtools/noir/agnes-office-call.scenario`. Il percorso ha conservato il lucernario, preso il ritratto di Niles, raggiunto il taxi e risposto alla telefonata in ufficio. Il salvataggio contiene i tre esiti e ventisette voci del diario. Proseguire tornando allo studio del Bradbury e con i casi Watkins, Agnes e Alicia. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere al frame 63 di `WO510B.DIR`, ottenuto con `devtools/noir/bradbury-after-book-call.scenario`. Il percorso è tornato allo studio, ha risposto al telefono, ha riprodotto il filmato del furto del libro e ha risposto alla seconda telefonata. Il salvataggio contiene i tre esiti e ventotto voci del diario. Proseguire con il ritorno in ufficio e i casi Watkins, Agnes e Alicia. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 

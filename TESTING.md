@@ -269,6 +269,14 @@ Incorporare questo salvataggio in `agnes-niles-photo.scenario`. Il replay lascia
 
 Usare il salvataggio del ritratto con `agnes-first-taxi.scenario`. Il replay attraversa il giardino e torna in taxi. F8 salva al frame 148 di `JO001.DIR` con `gPhoneRinging=1`. Con quel salvataggio, `agnes-office-call.scenario` raggiunge il telefono in `JOPHONE.DIR` e risponde. F8 salva al frame 93 di `JO001002.DIR` con `gPhoneRinging=0` e conserva il ritratto e il lucernario.
 
+### Seconda visita al Bradbury
+
+Usare il salvataggio di `agnes-office-call.scenario` con `bradbury-second-visit.scenario` e la data di lunedì. Il replay torna allo studio e attende il telefono. F8 salva al frame 63 di `WO510B.DIR` con `gIncomingCall=1`.
+
+Incorporare questo salvataggio in `bradbury-book-cutscene.scenario`. Il replay risponde, spegne la luce e raggiunge il ripostiglio. Riproduce il filmato 240 fino al ritorno al frame 60 di `WO510A.DIR`, con `gHereComesWoTan=1`, `gNaziGotBook=1` e la voce 63 del diario.
+
+Usare quel salvataggio con `bradbury-after-book-call.scenario`. Il replay riaccende la luce e risponde alla seconda telefonata. F8 salva al frame 63 di `WO510B.DIR` con `gIncomingCall=0` e conserva il furto del libro.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

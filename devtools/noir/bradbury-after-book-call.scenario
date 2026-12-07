@@ -1,0 +1,22 @@
+# Embed the native closet save after the book cutscene.
+193000 click 470 325
+194000 shot bradbury-after-book-call-before-load
+194500 modal on
+195000 key f7
+196000 shotov bradbury-after-book-call-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot bradbury-after-book-call-after-load
+201000 click 165 123
+205000 click 268 209
+209000 click 630 300
+213000 click 251 235
+217000 click 315 360
+225000 click 80 400
+229000 click 630 300
+233000 click 546 258
+237000 click 431 202
+265000 shot bradbury-after-book-call-answered
+268000 key f8
+270000 click 218 403
+274000 shot bradbury-after-book-call-saved

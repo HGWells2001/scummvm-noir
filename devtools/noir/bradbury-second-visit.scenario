@@ -1,0 +1,49 @@
+# Embed the native office save after answering the call with the Niles portrait.
+193000 click 470 325
+194000 shot bradbury-second-visit-before-load
+194500 modal on
+195000 key f7
+196000 shotov bradbury-second-visit-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot bradbury-second-visit-after-load
+201000 click 355 100
+205000 click 390 292
+209000 click 630 300
+213000 click 630 300
+217000 click 420 252
+221000 click 330 130
+225000 click 445 250
+229000 click 323 314
+253000 click 130 240
+257000 click 130 260
+261000 click 400 240
+265000 click 630 300
+269000 click 370 240
+273000 click 370 240
+277000 click 370 240
+281000 click 370 240
+285000 click 370 240
+289000 click 370 240
+293000 click 370 240
+297000 click 370 240
+301000 click 370 240
+305000 click 370 240
+309000 click 364 200
+313000 click 10 300
+317000 click 356 321
+321000 click 356 284
+325000 click 630 300
+329000 click 243 243
+333000 click 250 300
+337000 click 398 300
+343000 click 150 225
+352000 click 320 240
+358000 click 10 300
+362000 click 10 300
+366000 click 546 258
+372000 shot bradbury-second-visit-phone
+426000 shot bradbury-second-visit-ringing
+429000 key f8
+431000 click 218 403
+435000 shot bradbury-second-visit-saved
