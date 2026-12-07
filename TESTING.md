@@ -370,6 +370,12 @@ Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 c
 
 Con il salvataggio del filmato domestico e `alicia-to-scheherazade.scenario`, la build ha riconosciuto l’edizione italiana, caricato l’ufficio dal CD 1, riprodotto il viaggio e aperto `SC401.DIR` dal CD 2. Con entrambe le configurazioni, il filmato di viaggio comincia a 245000 ms e l’arrivo è a 259788 ms. L’immagine all’arrivo ha SHA-256 `b101c6a0c6fbcd06d471b20d636ed68ff81592ee1d50d63d5dad264e05766e23` in entrambi i replay. Il salvataggio è al frame 11 del filmato 110 con 43 voci del diario. I due percorsi erano accessibili contemporaneamente.
 
+### Decodifica e audio del finale
+
+Una build diagnostica locale ha contato i fotogrammi della riproduzione Smacker e acquisito i campioni prima che il mixer fittizio di Event Recorder li scartasse. Il filmato finale `001-99S.SMK` raggiunge il frame 1532 su 1533, con indice da zero e senza interruzione. FFmpeg conta gli stessi 1533 fotogrammi nel file originale.
+
+Il mixer del recorder ha prodotto PCM stereo a 22050 Hz. Cinque finestre da un secondo della traccia originale, ai secondi 5, 25, 45, 70 e 90, sono state ritrovate nel mixer allo stesso scarto temporale di circa 216,224 secondi dall’inizio del replay. La correlazione normalizzata dopo riduzione a mono e sottocampionamento è 1,0000 a quattro decimali per tutte e cinque le finestre. L’acquisizione copre l’audio del filmato finale. Il confronto con il proiettore originale resta aperto. L’eseguibile diagnostico e il PCM sono rimasti locali.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
