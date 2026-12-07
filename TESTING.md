@@ -191,6 +191,8 @@ Usare il salvataggio ottenuto con `pegasus-to-winthrop.scenario` in `winthrop-en
 
 Incorporare questo salvataggio in `winthrop-to-hall.scenario` per raggiungere il corridoio. F8 salva al frame 29 di `WM116117.DIR` (ID 162). Usare il file con `winthrop-contract.scenario`. Il replay accende la luce dello studio, apre il cassetto e raggiunge il contratto. Lo script 130 imposta `gGotContract=1`. F8 salva al frame 223 di `WM116117.DIR` con i dieci indizi precedenti.
 
+Incorporare il salvataggio del contratto in `winthrop-contract-to-maid.scenario`. Il percorso registra la voce 37 del diario, raggiunge la porta di servizio e riproduce il colloquio del personale. Attendere `WM116117.DIR`, `MOVIES.DIR` e di nuovo `WM116117.DIR`. F8 salva al frame 48, con `gGotContract=1`, `gSawMaid=1` e la voce 67 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
