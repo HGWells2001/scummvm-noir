@@ -153,7 +153,9 @@ Incorporare il salvataggio del porto in `devtools/noir/harbor-to-cargo.scenario`
 
 Con la baseline da 200 secondi, `devtools/noir/office-flashlight-drawer.scenario` apre il cassetto e salva al frame 309 di `JO001002.DIR`. Incorporare quel file in `devtools/noir/office-flashlight-pickup.scenario`. Dopo F7 il clic sulla torcia attiva lo script 187. Il salvataggio successivo è al frame 301, con `gGotFlash=1` e la voce 72 nel diario. Il tentativo di ritiro durante la prima visita al cassetto non ha eseguito lo script 187. Il replay verificato lo esegue dopo il caricamento.
 
-Con il salvataggio della torcia, `devtools/noir/flashlight-to-intercom.scenario` torna all’interfono e riceve il messaggio. F8 salva al frame 103 di `JO001002.DIR`, con la torcia e la voce del diario ancora presenti.
+Per verificare il ritiro della torcia alla prima visita, usare `office-flashlight-protected-input.scenario` direttamente dalla baseline. Il comando `modal on` del replay conserva il clic quando il gioco ridisegna prima del prossimo polling. Lo script originale 187 raccoglie la torcia e F8 salva al frame 313 di `JO001002.DIR` con `gGotFlash=1` e la voce 72 del diario. In una prova con la stessa attesa e senza protezione, il replay aveva saltato il clic e conservato il frame 309 a cassetto aperto.
+
+Con il salvataggio della torcia al frame 301, `devtools/noir/flashlight-to-intercom.scenario` torna all’interfono e riceve il messaggio. F8 salva al frame 103 di `JO001002.DIR`, con la torcia e la voce del diario ancora presenti.
 
 Usare il salvataggio dopo l’interfono in `devtools/noir/flashlight-to-chinatown.scenario`. Il percorso esce dalla scrivania, raggiunge la mappa attraverso `JO001003.DIR` e passa da `MOVIES.DIR` a `CT601.DIR`. F8 salva al frame 10 di `CT601.DIR` (ID 60) con la torcia e la voce 72 del diario.
 
