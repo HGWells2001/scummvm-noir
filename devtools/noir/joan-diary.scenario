@@ -1,0 +1,23 @@
+# Embed the native save from inside the apartment.
+193000 click 470 325
+194000 shot joan-diary-before-load
+194500 modal on
+195000 key f7
+196000 shotov joan-diary-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot joan-diary-after-load
+201000 click 630 300
+205000 click 284 255
+209000 click 630 300
+213000 click 191 337
+217000 click 412 148
+221000 click 500 165
+225000 click 181 300
+229000 click 455 210
+233000 shot joan-diary-open
+235000 click 215 260
+240000 shot joan-diary-read
+243000 key f8
+245000 click 218 403
+249000 shot joan-diary-saved

@@ -235,6 +235,14 @@ Usare il salvataggio dell’armadietto con `station-to-platform.scenario`. F8 sa
 
 `max-outcome.scenario` carica il salvataggio dopo il filmato e attiva lo script 26 in ufficio. F8 salva al frame 11 con `gMaxWin=1`, `gChineseWin=1`, `gWinthropWin=1` e ventuno voci del diario.
 
+### Appartamento di Joan
+
+Usare il salvataggio di `max-outcome.scenario` con `office-map-joan.scenario`. Il percorso usa la mappa, riproduce il viaggio e salva al frame 5 di `JA520.DIR` (ID 80). La chiave resta registrata con `gGotAptKey=1`.
+
+Con quel salvataggio, `joan-elevator.scenario` raggiunge e usa la serratura. F8 salva al frame 56 di `JA523.DIR` (ID 82) con `gJoanElevatorLobby=0`. Usare lo scenario `joan-apartment.scenario` per aprire le porte, entrare nell’appartamento e salvare al frame 29 di `JA525.DIR` (ID 83).
+
+Incorporare questo salvataggio in `joan-diary.scenario`. Il replay apre il cassetto accanto al telefono e legge il diario. F8 salva al frame 147 di `JA525.DIR` con `gViewedDiary=1` e la voce 23 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
