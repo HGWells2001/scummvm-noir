@@ -163,6 +163,14 @@ Incorporare il salvataggio di `harbor-to-cargo.scenario` in `devtools/noir/cargo
 
 Incorporare questo salvataggio in `devtools/noir/hold-to-interior.scenario`. Attendere `CS634.DIR` e `CS633.DIR` e la cattura `cargo-interior-entry.png`. Il percorso attraversa la nave ed entra nella stiva con lo script 82. `cargo-interior-after-load.png` coincide con `hold-saved.png`. F8 salva nella stiva al frame 24 di `CS633.DIR` (ID 52), con tre voci del diario. Questo percorso ha raggiunto la stiva buia con il Geiger raccolto.
 
+### Conclusione del caso di Charlie
+
+Per raggiungere la stiva illuminata, usare il salvataggio di `flashlight-to-chinatown.scenario` come ingresso di `chinatown-den.scenario`. Proseguire con `charlie-calendar.scenario`, `warehouse-brake.scenario`, `warehouse-window.scenario`, `warehouse-geiger.scenario`, `warehouse-to-harbor.scenario`, `harbor-to-cargo.scenario`, `cargo-to-hold.scenario` e `hold-to-interior.scenario`. Usare i comandi F8 indicati sopra negli scenari privi di salvataggio automatico e incorporare in ogni replay il salvataggio del precedente. Tutti i salvataggi del percorso conservano `gGotFlash=1` e la voce 72 del diario. L’arrivo nella stiva con la torcia salva al frame 19 di `CS633.DIR`.
+
+- `cargo-clue.scenario` usa il Geiger ed esamina il carico. Gli script 82 e 89 registrano l’indizio e la voce 21 del diario. F8 salva al frame 136 di `CS633.DIR`.
+- `cargo-lower-hold.scenario` sfrutta l’indizio per aprire il passaggio. Attendere `CS633.DIR` e `CS635.DIR`. F8 salva al frame 9 di `CS635.DIR` (ID 54).
+- `charlie-outcome.scenario` aziona il comando della scena. Lo script 60 avvia il filmato di conclusione. La sequenza passa da `CS635.DIR` a `MOVIES.DIR` e quindi torna in `JO001002.DIR`. La cattura `charlie-outcome-return.png` mostra il giornale con il titolo e il sottotitolo in italiano. F8 salva al frame 47, con `gChineseWin=1`, cinque indizi precedenti e la voce 10 del diario. Il replay usa salvataggi prodotti dal gioco lungo l’intero percorso.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
