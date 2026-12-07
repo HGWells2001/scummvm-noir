@@ -277,6 +277,14 @@ Incorporare questo salvataggio in `bradbury-book-cutscene.scenario`. Il replay r
 
 Usare quel salvataggio con `bradbury-after-book-call.scenario`. Il replay riaccende la luce e risponde alla seconda telefonata. F8 salva al frame 63 di `WO510B.DIR` con `gIncomingCall=0` e conserva il furto del libro.
 
+Usare il salvataggio dopo la seconda telefonata con `bradbury-after-book-return.scenario`. Il replay spegne la luce e torna in taxi. F8 salva al frame 148 di `JO001.DIR` con `gWatkinsLightsOn=0` e `gNaziGotBook=1`.
+
+### Cassaforte di Slayton
+
+Usare questo salvataggio con `office-safe-combo.scenario`. La combinazione è in un foglio nel cassetto della scrivania. F8 salva al frame 329 di `JO001002.DIR` con `gSafeCombo=1` e la voce 39 del diario.
+
+Incorporare questo salvataggio in `office-safe-book.scenario`. Il replay apre la cassaforte e legge il libro di Max. F8 salva al frame 45 di `JO001.DIR` con `gGotBook=1`, `gBookStoreClosed=0` e la voce 3 del diario. Usare il salvataggio con `office-safe-reel.scenario` per raccogliere la bobina e il contante. F8 salva allo stesso frame con `gFilmReel=1`, `gGotCash=1` e la voce 78 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

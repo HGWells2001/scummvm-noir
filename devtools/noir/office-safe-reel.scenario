@@ -1,0 +1,16 @@
+# Embed the native open safe save after reading the book.
+193000 click 470 325
+194000 shot office-safe-reel-before-load
+194500 modal on
+195000 key f7
+196000 shotov office-safe-reel-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot office-safe-reel-after-load
+201000 click 200 245
+209000 shot office-safe-reel-picked
+211000 click 155 140
+218000 shot office-safe-reel-cash
+221000 key f8
+223000 click 218 403
+227000 shot office-safe-reel-saved
