@@ -223,6 +223,8 @@ Usare questo salvataggio con `office-keys-to-max.scenario`. Il replay sale alla 
 
 Usare il salvataggio dell’appartamento con max-first-clues.scenario. Il replay legge il biglietto di Watkins ed esamina il portafoglio. F8 salva al frame 156 di MA226228.DIR con diciannove voci del diario, incluse la 54 e la 29.
 
+Incorporare questo salvataggio in `max-call.scenario`. Il replay riaggancia la cornetta e attende la telefonata. F8 salva al frame 106 di `MA226228.DIR` con `gMaxPhoneReady=1`, `gMaxIncomingCall=1` e `gSawWatkinsNote=1`. Con quel salvataggio, `max-adjoining-room.scenario` attraversa la porta e salva nel corridoio al frame 36 di `MA227228.DIR` (ID 92).
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
