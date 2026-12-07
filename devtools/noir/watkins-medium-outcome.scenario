@@ -1,0 +1,26 @@
+# Embed the vault phone save and select medium difficulty in the game.
+193000 click 470 325
+194000 shot watkins-medium-outcome-before-load
+194500 modal on
+195000 key f7
+196000 shotov watkins-medium-outcome-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot watkins-medium-outcome-after-load
+201000 key d
+202000 shot watkins-medium-outcome-setting
+203000 key return
+209000 click 250 371
+233000 shot watkins-medium-outcome-call
+235000 click 80 410
+238000 click 80 410
+241000 click 630 300
+244000 click 272 240
+247000 click 424 275
+261000 shot watkins-medium-outcome-vault-animation
+278000 shot watkins-medium-outcome-newspaper
+281000 click 320 260
+289000 shot watkins-medium-outcome-office
+293000 key f8
+295000 click 218 403
+299000 shot watkins-medium-outcome-saved

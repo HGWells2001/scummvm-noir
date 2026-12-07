@@ -71,6 +71,8 @@ Per ripetere la prova registrare almeno 200 secondi con SDL Surface, Event Recor
 
 Lo stesso scenario F7 è stato riprodotto con un file `NOIRSAVED` troncato a 20 byte. FileIO ha restituito `kErrorIO` (−36) e lo stage è rimasto su `JO001002.DIR`. I PNG della scrivania prima e dopo il tentativo hanno lo stesso SHA-256 (`a4aca1ad442c4be9f18da516c730e3c3c929aae116c885ba1cec4595985421f1`). La stessa build ha caricato il file completo da 329 byte e ripristinato il fotogramma verificato sopra.
 
+Con `noir-save-header.scenario`, caricare una copia locale di un salvataggio valido con il secondo campo, il frame, sostituito da `invalid`. Il resto del file resta identico. FileIO respinge la copia con `kErrorIO` e la scrivania prima e dopo il tentativo ha lo stesso SHA-256 già documentato per il file troncato. Sullo stesso binario il salvataggio legittimo del sesto caso carica e raggiunge di nuovo i crediti.
+
 ### Diario e ripostiglio
 
 Con una baseline di 240 secondi, `devtools/noir/office-diary.scenario` entra nella vista della scrivania, raggiunge il cassetto a sinistra e seleziona il diario. Director passa da `JO001002.DIR` a `JOURNAL.DIR` e i PNG a 640×480 mostrano la copertina, il frontespizio italiano e la pagina successiva dopo il clic sul margine destro. In una prova separata, la porta del ripostiglio ha aperto `JO001003.DIR` e il clic successivo ha mostrato le mensole e il cappotto.
@@ -119,7 +121,7 @@ Usare `devtools/noir/charlie-calendar.scenario` con il salvataggio ottenuto all'
 
 ### Arrivo all'Eastern Pacific Warehouse
 
-Usare `devtools/noir/charlie-warehouse.scenario` con il salvataggio del calendario, la baseline da 200 secondi e `splice --tail 6000 --extend-idle --embed-save PATH`. Il replay passa alla difficoltà facile con il comando nativo del gioco e conferma i messaggi nella finestra di dialogo. Il calendario in questa modalità permette di selezionare la destinazione. ScummVM riproduce il viaggio e carica `WH620.DIR` (CD 1). La cattura `warehouse-arrival` mostra il camion davanti al magazzino. Il percorso a difficoltà media tramite la mappa resta da provare.
+Usare `devtools/noir/charlie-warehouse.scenario` con il salvataggio del calendario, la baseline da 200 secondi e `splice --tail 6000 --extend-idle --embed-save PATH`. Il replay passa alla difficoltà facile con il comando nativo del gioco e conferma i messaggi nella finestra di dialogo. Il calendario in questa modalità permette di selezionare la destinazione. ScummVM riproduce il viaggio e carica `WH620.DIR` (CD 1). La cattura `warehouse-arrival` mostra il camion davanti al magazzino. In difficoltà media, `charlie-medium-map.scenario` parte dalla mappa in ufficio con l’indirizzo del calendario già registrato. Apre il settore del magazzino, riproduce il viaggio 350 e salva al frame 26 di `WH620.DIR` (ID 150) con `gGamePlay=2` e `gCalendarAddress=1`.
 
 ### Freno del camion e accesso alla finestra
 
@@ -310,6 +312,8 @@ Con quel salvataggio, `watkins-vault-open.scenario` ruota le tre manopole e apre
 Usare il salvataggio del telefono con `watkins-outcome.scenario`. Il replay risponde al telefono, raggiunge gli ingranaggi, usa la graffetta e attende la conclusione originale. F8 salva al frame 11 di `JO001002.DIR` con `gWatkinsWin=1`, `gLatestHeadline=2`, `gMayorCall=1` e la voce 14 del diario.
 
 Con il medesimo salvataggio del telefono, `watkins-vault-timeout.scenario` attende davanti alla porta senza usare la graffetta. Il replay raggiunge la schermata `GameLoose` e salva al frame 446 di `JO001002.DIR` con `gNaziVictory=1`, `gWatkinsWin=0` e la voce 55 del diario.
+
+Con lo stesso salvataggio del telefono, `watkins-medium-outcome.scenario` e `watkins-hard-outcome.scenario` selezionano la difficoltà tramite il comando del gioco prima di rispondere. Entrambi completano la sequenza della cassaforte. F8 salva al frame 11 di `JO001002.DIR` con `gWatkinsWin=1`, `gNaziVictory=0` e rispettivamente `gGamePlay=2` e `gGamePlay=3`.
 
 ### Fotografia di Alicia e proiettore
 

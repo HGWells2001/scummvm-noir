@@ -94,7 +94,7 @@ index 563125e734665c0c1f1b34037ee85c895411f172..c4676725094a68fc1b1c6396b122c59b
  			debugC(3, kDebugLingoExec, "Lingo::func_goto(): going to start of movie \"%s\"", movieFilenameRaw.c_str());
  		}
 diff --git a/engines/director/lingo/xlibs/f/fileio.cpp b/engines/director/lingo/xlibs/f/fileio.cpp
-index 76a2cccf89120bbcdb110f04d91a75969cb253cc..715b5b47e7bb1905ff45b8cf6b6fbe302a549a2b 100644
+index 76a2cccf89120bbcdb110f04d91a75969cb253cc..96e6e805ba7fa3f8d9870e3457fb5578b09fa423 100644
 --- a/engines/director/lingo/xlibs/f/fileio.cpp
 +++ b/engines/director/lingo/xlibs/f/fileio.cpp
 @@ -125,6 +125,8 @@ delete object me -- deletes the open file
@@ -106,7 +106,7 @@ index 76a2cccf89120bbcdb110f04d91a75969cb253cc..715b5b47e7bb1905ff45b8cf6b6fbe30
  #include "image/pict.h"
  
  #include "director/director.h"
-@@ -236,6 +238,44 @@ Datum FileObject::getProp(const Common::String &propName) {
+@@ -236,6 +238,49 @@ Datum FileObject::getProp(const Common::String &propName) {
  	return Datum();
  }
  
@@ -127,13 +127,18 @@ index 76a2cccf89120bbcdb110f04d91a75969cb253cc..715b5b47e7bb1905ff45b8cf6b6fbe30
 +			++words;
 +			if (words == 1 && word != "NOIRSAVED")
 +				return false;
-+			if (words == 4) {
++			if (words >= 2 && words <= 4) {
++				uint32 value = 0;
 +				for (uint j = 0; j < word.size(); ++j) {
 +					const char digit = word[j];
-+					if (digit < '0' || digit > '9' || journalCount > (0x7fffffffu - (digit - '0')) / 10)
++					if (digit < '0' || digit > '9' || value > (0x7fffffffu - (digit - '0')) / 10)
 +						return false;
-+					journalCount = journalCount * 10 + digit - '0';
++					value = value * 10 + digit - '0';
 +				}
++				if (words == 4)
++					journalCount = value;
++				else if (value == 0)
++					return false;
 +			}
 +			word.clear();
 +		} else {
@@ -151,7 +156,7 @@ index 76a2cccf89120bbcdb110f04d91a75969cb253cc..715b5b47e7bb1905ff45b8cf6b6fbe30
  FileIOError FileObject::open(const Common::String &origpath, const Common::String &mode) {
  	Common::SaveFileManager *saves = g_system->getSavefileManager();
  	Common::String path = origpath;
-@@ -285,6 +325,16 @@ FileIOError FileObject::open(const Common::String &origpath, const Common::Strin
+@@ -285,6 +330,16 @@ FileIOError FileObject::open(const Common::String &origpath, const Common::Strin
  			}
  			_inStream = file;
  		}
@@ -168,7 +173,7 @@ index 76a2cccf89120bbcdb110f04d91a75969cb253cc..715b5b47e7bb1905ff45b8cf6b6fbe30
  	} else if (option.equalsIgnoreCase("write")) {
  		// OutSaveFile is not seekable so create a separate seekable stream
  		// which will be written to the save file upon disposal
-@@ -322,11 +372,17 @@ void FileObject::clear() {
+@@ -322,11 +377,17 @@ void FileObject::clear() {
  		if (_outStream->size()) {
  			Common::SaveFileManager *saves = g_system->getSavefileManager();
  			Common::OutSaveFile *outFile = saves->openForSaving(*_filename, false);
