@@ -139,6 +139,12 @@ Il runner `devtools/noir/Run-HeadlessReplay.ps1` prepara una directory isolata, 
 
 Il runner usa Python e un binario con Event Recorder. Se lo si avvia dal repository delle patch, passare a `-RecorderTool` il percorso del `devtools/event_recorder_tool.py` aggiornato nel checkout di ScummVM. `-ExtraPath` indica, se necessario, la cartella dei temi. `-DumpScripts` salva gli script originali soltanto nella directory di prova. Il runner ha superato la prova con un salvataggio incorporato e ha segnalato una cattura attesa mancante in una prova negativa.
 
+### Contatore Geiger, polizza di carico e porto
+
+Aggiungere `225000 key f8` e `227000 click 218 403` a `warehouse-window.scenario` per salvare prima di salire attraverso la finestra. Con questo salvataggio, `devtools/noir/warehouse-geiger.scenario` entra nel magazzino, apre la cassetta degli attrezzi, accende il contatore Geiger e lo raccoglie. Lo script 66 gestisce l'accensione e lo script 68 il ritiro. F8 scrive un salvataggio al frame 95 di `WH620625.DIR` con Geiger acceso e raccolto e con lo stato del camion conservato.
+
+Usare quel salvataggio con `devtools/noir/warehouse-to-harbor.scenario`. Il replay legge la polizza di carico, esegue lo script 42, seleziona il viaggio previsto a difficoltà facile, riproduce il filmato e carica `CS630.DIR`. F8 ha prodotto un salvataggio da 335 byte al frame 5, con tre voci del diario. Nel file risultano registrati l'indizio della polizza, il camion spostato e il Geiger acceso e raccolto. SHA-256 della cattura `harbor-saved` `9c9344f01e6ea665a93563c4a23240c0b28834c3e7d2d40e9473f53752cb96fb`.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

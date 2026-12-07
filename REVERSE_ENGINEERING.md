@@ -20,7 +20,7 @@ SPLAY.EXE è un eseguibile NE a 16 bit. La firma NE è all'offset `0x80`. Il pro
 
 ## Salvataggi dell’edizione italiana
 
-Lo script di salvataggio in `SHARED.CST` scrive parole delimitate da spazi. L'intestazione contiene `NOIRSAVED`, il frame, l'identificatore del filmato e il numero di voci del diario. Seguono 155 campi fissi di stato e una parola per voce del diario. Il writer termina ogni parola con uno spazio. Le ultime due parti possono essere intercalate, quindi il controllo usa il numero complessivo di parole. Il percorso FileIO `?read` con filtro `TXT` controlla la struttura prima di consegnare il file allo script, che aggiorna lo stato di gioco durante la lettura.
+Lo script di salvataggio in `SHARED.CST` scrive parole delimitate da spazi. L'intestazione contiene `NOIRSAVED`, il frame, l'identificatore del filmato e il numero di voci del diario. Seguono 155 campi fissi di stato e una parola per voce del diario. Il writer termina ogni parola con uno spazio. Il writer italiano aggiunge le voci del diario dopo i campi fissi. Il controllo usa il numero complessivo di parole. Il percorso FileIO `?read` con filtro `TXT` controlla la struttura prima di consegnare il file allo script, che aggiorna lo stato di gioco durante la lettura.
 
 ## Frame e script dello score
 
