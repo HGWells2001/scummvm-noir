@@ -22,7 +22,7 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere al frame 182 di `MB207.DIR`, ottenuto con `devtools/noir/mannie-map-room-clues.scenario`. Il percorso ha ottenuto i codici di Mannie, azionato il passaggio segreto e registrato tre indizi nella stanza. Il salvataggio contiene i tre esiti e trentotto voci del diario. Proseguire con il ritorno in ufficio e i casi Watkins, Agnes e Alicia. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere al frame 148 di `JO001.DIR`, ottenuto con `devtools/noir/mannie-return.scenario`. Il percorso ha ottenuto i codici di Mannie, azionato il passaggio segreto e registrato tre indizi nella stanza. La telefonata in ufficio è pronta. Il salvataggio contiene i tre esiti e trentotto voci del diario. Proseguire con la cassaforte del Bradbury e i casi Watkins, Agnes e Alicia. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 
