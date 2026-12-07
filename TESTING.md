@@ -121,6 +121,24 @@ Usare `devtools/noir/charlie-calendar.scenario` con il salvataggio ottenuto all'
 
 Usare `devtools/noir/charlie-warehouse.scenario` con il salvataggio del calendario, la baseline da 200 secondi e `splice --tail 6000 --extend-idle --embed-save PATH`. Il replay passa alla difficoltà facile con il comando nativo del gioco e conferma i messaggi nella finestra di dialogo. Il calendario in questa modalità permette di selezionare la destinazione. ScummVM riproduce il viaggio e carica `WH620.DIR` (CD 1). La cattura `warehouse-arrival` mostra il camion davanti al magazzino. Il percorso a difficoltà media tramite la mappa resta da provare.
 
+### Freno del camion e accesso alla finestra
+
+Usare `devtools/noir/warehouse-brake.scenario` con il salvataggio del calendario di Charlie. Lo scenario ripete il viaggio a difficoltà facile, apre la portiera e aziona il freno. In `WH620.DIR` il clic esegue lo script 82 e l'animazione sposta il camion. Il salvataggio scritto dopo lo spostamento misura 335 byte e registra il frame 222.
+
+Con il salvataggio del camion già spostato, `devtools/noir/warehouse-window.scenario` ripristina lo stesso fotogramma, sale sul camion e carica `WH620625.DIR` in corrispondenza della finestra. SHA-256 dei PNG dopo il salvataggio e dopo il ripristino `96cf72336447ad91f3733c62d4a4de7a811cca168df4a4732ac5a21b44825bd7`.
+
+Il runner `devtools/noir/Run-HeadlessReplay.ps1` prepara una directory isolata, esegue il replay e verifica la sequenza dei filmati attesi e la presenza delle catture. Dal checkout di ScummVM con la patch del recorder applicata, configurazione e baseline da 200 secondi già disponibili, la prova si avvia con questi parametri.
+
+```powershell
+& ./devtools/noir/Run-HeadlessReplay.ps1 -ScummVM ./noir-build/recorder/scummvm.exe `
+    -Configuration $config -Baseline $baseline -ScratchDirectory $scratch `
+    -Scenario ./devtools/noir/warehouse-window.scenario -EmbedSave $truckSave `
+    -ExtendIdle -ExpectedMovie 'WH620.DIR','WH620625.DIR' `
+    -ExpectedScreenshot 'truck-window-after-load.png','warehouse-window-entry.png'
+```
+
+Il runner usa Python e un binario con Event Recorder. Se lo si avvia dal repository delle patch, passare a `-RecorderTool` il percorso del `devtools/event_recorder_tool.py` aggiornato nel checkout di ScummVM. `-ExtraPath` indica, se necessario, la cartella dei temi. `-DumpScripts` salva gli script originali soltanto nella directory di prova. Il runner ha superato la prova con un salvataggio incorporato e ha segnalato una cattura attesa mancante in una prova negativa.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
