@@ -107,6 +107,16 @@ Con la baseline da 200 secondi e il salvataggio all'ingresso della Tucker Detect
 
 Con la stessa baseline e il salvataggio d'arrivo a Chinatown, `devtools/noir/chinatown-passage.scenario` attraversa i vicoli, apre la botola e scende nel passaggio. Usare `splice --tail 6000 --extend-idle --embed-save PATH`. Director passa da `CT601.DIR` a `CT605.DIR`. La cattura `chinatown-below` mostra il passaggio sotterraneo a 254 secondi di gioco.
 
+### Laboratorio e filmato di Charlie
+
+Usare `devtools/noir/chinatown-den.scenario` con il salvataggio d'arrivo a Chinatown. Il replay attraversa il passaggio sotterraneo e apre la porta che porta a `CT604606.DIR`. Aggiungere `313000 key f8` e `315000 click 218 403` per salvare nell'area appena raggiunta. Usare quel salvataggio con `devtools/noir/charlie-lab.scenario`. Entrambi gli scenari usano la baseline da 200 secondi con `splice --tail 6000 --extend-idle --embed-save PATH`. Il secondo replay raggiunge il laboratorio, apre `MOVIES.DIR` e cattura il filmato di Charlie prima di tornare a `CT604606.DIR`.
+
+Per verificare lo script di un fotogramma, usare `python devtools/noir/inspect-director-score.py MOVIE --frame N`. Le prove hanno confrontato `JO001.DIR` al frame 148, `MB201202.DIR` al frame 79 e `CT604606.DIR` al frame 188 con i rispettivi log di Director. Gli script riportati sono 96, 41 e 96, tutti nel cast 1. L'eseguibile `NOIR.EXE` viene rifiutato come archivio non supportato.
+
+### Indizio del magazzino nel caso di Charlie
+
+Usare `devtools/noir/charlie-calendar.scenario` con il salvataggio ottenuto all'ingresso di `CT604606.DIR`. Lo scenario interagisce con il laboratorio dopo il filmato di Charlie, esamina il calendario e registra l'indirizzo del magazzino. La cattura `lab-calendar-clue` mostra l'indizio. Aggiungere `294000 key f8` e `296000 click 218 403` per scrivere il salvataggio. Il file prodotto misura 333 byte e riporta due voci del diario. Il salvataggio all'ingresso del laboratorio ne riporta zero. In una directory di prova nuova, F7 con `office-load.scenario` e il file incorporato ha ripristinato il fotogramma del calendario. Aggiungendo `201000 key f8` e `203000 click 218 403`, il secondo replay ha riscritto un file identico byte per byte (`0fe8c36238ea2c84d8acd61ae75683aca0c131da539592c7740202da4e42ff78`).
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
