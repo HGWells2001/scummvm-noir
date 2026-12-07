@@ -93,6 +93,12 @@ Dopo il ripristino all'ingresso dell'agenzia, `devtools/noir/agency-stairwell.sc
 
 Aggiungere `240000 key f8` e `242000 click 218 403` allo scenario `agency-stairwell.scenario` per creare il salvataggio del vano scala. La prova ha scritto un salvataggio di 328 byte. Usare quel file con `--embed-save`, `--tail 6000` e `--extend-idle` per `devtools/noir/bradbury-street.scenario`. F7 ha ripristinato `JO007.DIR` partendo da una directory di prova senza salvataggi su disco. La sequenza scende la scala, apre la porta a vetri e carica `JO010.DIR`. La cattura finale mostra la strada, con SHA-256 `987f7ac22a2caa8b4413773f17072fe284e8f8fd662b892f99b74cacfb03c140`.
 
+### Porta della libreria di Mannie
+
+Con il salvataggio del vano scala e la baseline da 200 secondi, `devtools/noir/bookstore-door.scenario` attraversa il Bradbury e la strada, poi carica `MB201202.DIR`. Usare `splice --tail 6000 --extend-idle --embed-save PATH`. In questo stato la libreria è chiusa. Il clic sulla porta esegue il gestore 41 e lascia identica la cattura. L'archivio della libreria compare solo sul CD 2 e la copia della cartella unificata ha lo stesso SHA-256 (`2e747cffd71cec03a1d10af7ac8fc887fd05068cf9e02ac9fe7095fc69506356`). Questo percorso verifica l'accesso a una risorsa del secondo disco nella cartella unificata.
+
+Aggiungere `265000 key f8` e `267000 click 218 403` per salvare davanti alla porta. Usare il file da 329 byte nel replay `office-load.scenario` con `--embed-save`, da una nuova cartella di prova. F7 ha caricato `MB201202.DIR` al frame 79 con l'insegna di chiusura. I PNG del salvataggio e del caricamento coincidono su 639 colonne su 640. Nella colonna sinistra differiscono 363 pixel.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
