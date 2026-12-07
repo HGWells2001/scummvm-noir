@@ -22,7 +22,7 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere al frame 11 di `JO001002.DIR`, ottenuto con `devtools/noir/watkins-outcome.scenario`. Il percorso ha impedito il furto dalla cassaforte e ha mostrato il giornale. Il salvataggio contiene quattro esiti e quaranta voci del diario. Dal medesimo salvataggio precedente, lasciare scadere il tempo raggiunge anche la schermata originale di sconfitta. Proseguire con Alicia e Agnes. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, gli altri finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere al frame 102 di `JO001003.DIR`, ottenuto con `devtools/noir/alicia-home-movie.scenario`. Il percorso ha raccolto la fotografia di Alicia, inserito la bobina nel proiettore e riprodotto il filmato domestico fino al ritorno in ufficio. Il salvataggio contiene quattro esiti e quarantadue voci del diario. Proseguire con lo Scheherazade e i casi Alicia e Agnes. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, gli altri finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 

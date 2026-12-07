@@ -309,6 +309,12 @@ Usare il salvataggio del telefono con `watkins-outcome.scenario`. Il replay risp
 
 Con il medesimo salvataggio del telefono, `watkins-vault-timeout.scenario` attende davanti alla porta senza usare la graffetta. Il replay raggiunge la schermata `GameLoose` e salva al frame 446 di `JO001002.DIR` con `gNaziVictory=1`, `gWatkinsWin=0` e la voce 55 del diario.
 
+### Fotografia di Alicia e proiettore
+
+Usare il salvataggio di `watkins-outcome.scenario` con `alicia-photo.scenario`. Il replay apre il fascicolo nella scrivania e raccoglie la fotografia. F8 salva al frame 421 di `JO001002.DIR` con `gGotAliciaPhoto=1` e la voce 81 del diario.
+
+Con questo salvataggio, `alicia-home-movie.scenario` installa la bobina, accende il proiettore e scopre lo schermo. Il replay attende il filmato 220 e salva al frame 102 di `JO001003.DIR` (ID 22) con `gHomeMovie=1`, `gFilmReel=0` e la voce 64 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
