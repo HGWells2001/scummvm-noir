@@ -1,8 +1,8 @@
 # Attività aperte
 
-1. Riprendere alla scatola di Wo-Tan al frame 151 di `GO311.DIR`, con i casi Charlie, Pegasus, Max, Watkins e Alicia conclusi. Le telefonate, il riscatto, il registratore e l’ingresso nell’osservatorio sono verificati. Proseguire con gli esiti di Agnes e i finali complessivi. Verificare il viaggio al magazzino tramite la mappa a difficoltà media.
+1. Il percorso a difficoltà facile dalla partita iniziale al finale positivo e ai crediti è verificato. Riprendere dalle diramazioni Tong, GuardShoot e Gutter e dal viaggio al magazzino tramite la mappa in modalità media.
 2. Registrare il primo avvio, confrontare con il proiettore originale e estendere la prova delle cartelle CD separate oltre il viaggio allo Scheherazade e verificare il cambio fisico del disco. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
 3. Verificare resa grafica, audio, video, cursori, animazioni, hotspot e transizioni in tutte le aree. Coprire condizioni positive e negative di navigazione.
 4. Verificare la progressione Lingo, gli enigmi, il diario, le eventuali operazioni d'inventario, gli eventi opzionali, i dialoghi e tutti i finali presenti nei dati.
 5. Estendere la prova di salvataggio e caricamento agli stati intermedi e al ripristino multimediale. Il rifiuto di un file troncato è verificato.
-6. Eseguire una partita completa e registrare i risultati. Ripetere i test su ogni altra edizione disponibile e documentare le differenze.
+6. Ripetere la partita in modalità media e difficile. Verificare le altre edizioni disponibili e documentare le differenze.

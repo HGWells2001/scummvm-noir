@@ -1,0 +1,19 @@
+# Embed the native newspaper save after completing all six investigations.
+193000 click 470 325
+194000 shot noir-finale-before-load
+194500 modal on
+195000 key f7
+196000 shotov noir-finale-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot noir-finale-after-load
+201000 click 320 300
+206000 shot noir-finale-radio
+209000 click 358 312
+248000 shot noir-finale-playing
+289000 shot noir-finale-later
+305000 shot noir-finale-credits
+319000 shot noir-finale-end
+323000 key f8
+325000 click 218 403
+329000 shot noir-finale-saved

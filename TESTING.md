@@ -349,6 +349,14 @@ Usare il salvataggio del riscatto con `agnes-recorder.scenario`. Il replay prend
 
 Usare il salvataggio all’arrivo con `agnes-observatory-box.scenario`. Il replay entra nell’osservatorio, raggiunge gli ambienti inferiori e osserva la scatola di Wo-Tan. F8 salva al frame 151 di `GO311.DIR` (ID 71) con `gSawWoTanBox=1` e il registratore.
 
+### Esiti del caso Agnes e finale
+
+Usare il salvataggio della scatola con `agnes-outcome.scenario`. Il replay apre il registratore, riproduce il colloquio 270, aziona la riproduzione e attende il filmato 272. F8 salva al frame 23 di `JO001002.DIR` con `gAgnesWin=1`, `gGotThugHelp=1`, `gLatestHeadline=1`, `gNaziVictory=0`, 51 voci del diario e tutte e sei le indagini concluse.
+
+Lo stesso salvataggio della scatola alimenta `agnes-observatory-ambush.scenario`. Il replay imbocca la diramazione dell’agguato e riproduce il filmato 271. F8 salva al frame 71 di `JO001002.DIR` con `gAgnesWin=0`, `gLatestHeadline=8`, `gGotWireRecorder=0`, `gSawWoTanBox=0` e `gGotRansomNote=1` nella modalità facile.
+
+Usare il giornale del percorso positivo con `noir-finale.scenario`. Il replay chiude il giornale e accende la radio. Riproduce il filmato 221 (`001-99S.SMK`) e raggiunge la schermata italiana con i crediti e il pulsante per giocare ancora. F8 salva al frame 446 di `JO001002.DIR` con i sei esiti positivi e `gNaziVictory=0`. La diramazione negativa originale di Watkins raggiunge lo stesso frame con `gNaziVictory=1`.
+
 ### Dati dei CD in cartelle separate
 
 Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.

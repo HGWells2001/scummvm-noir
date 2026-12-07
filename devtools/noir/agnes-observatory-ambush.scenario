@@ -1,0 +1,19 @@
+# Embed the same observatory save used for the successful Agnes path.
+193000 click 470 325
+194000 shot agnes-observatory-ambush-before-load
+194500 modal on
+195000 key f7
+196000 shotov agnes-observatory-ambush-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot agnes-observatory-ambush-after-load
+201000 click 522 315
+206000 shot agnes-observatory-ambush-landing
+209000 click 465 316
+230000 shot agnes-observatory-ambush-playing
+265000 shot agnes-observatory-ambush-headline
+267000 modal on
+269000 click 320 300
+274000 key f8
+276000 click 218 403
+280000 shot agnes-observatory-ambush-saved
