@@ -386,6 +386,10 @@ Una build diagnostica locale ha contato i fotogrammi della riproduzione Smacker 
 
 Il mixer del recorder ha prodotto PCM stereo a 22050 Hz. Cinque finestre da un secondo della traccia originale, ai secondi 5, 25, 45, 70 e 90, sono state ritrovate nel mixer allo stesso scarto temporale di circa 216,224 secondi dall’inizio del replay. La correlazione normalizzata dopo riduzione a mono e sottocampionamento è 1,0000 a quattro decimali per tutte e cinque le finestre. L’acquisizione copre l’audio del filmato finale. Il confronto con il proiettore originale resta aperto. L’eseguibile diagnostico e il PCM sono rimasti locali.
 
+
+### Decodifica dei filmati dell’edizione italiana
+
+La build diagnostica ha aperto i 61 file Smacker originali dell’installazione italiana e ha decodificato 35.072 fotogrammi. Il conteggio coincide con quello dichiarato dall’intestazione di ogni file. La prova verifica il decoder sull’intero insieme dei filmati installati. La riproduzione nel contesto delle sequenze di gioco è verificata dai replay descritti sopra.
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

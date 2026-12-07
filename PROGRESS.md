@@ -4,7 +4,7 @@ Stato **INCOMPLETO**. Il supporto sperimentale dell’edizione Windows italiana 
 
 ## Build e verifiche
 
-Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event Recorder, alla revisione di sviluppo `00789f6adc1`. La suite standard passa con 424 test. Il recorder usa SDL con driver fittizi per riprodurre le sequenze in background. La prima parte dell’introduzione ha prodotto audio stereo a 44,1 kHz nel mixer. Una diagnosi separata conferma tutti i 1533 fotogrammi del finale e la corrispondenza di cinque campioni audio con la traccia originale.
+Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event Recorder, alla revisione di sviluppo `00789f6adc1`. La suite standard passa con 424 test. Il recorder usa SDL con driver fittizi per riprodurre le sequenze in background. La prima parte dell’introduzione ha prodotto audio stereo a 44,1 kHz nel mixer. Una build diagnostica ha decodificato tutti i 61 filmati installati, per 35.072 fotogrammi. Una prova separata del finale ha verificato la corrispondenza di cinque campioni audio con la traccia originale.
 
 ## Giocabilità verificata
 
