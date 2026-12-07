@@ -1,0 +1,29 @@
+# Embed the native storefront save with the bookstore open.
+193000 click 470 325
+194000 shot mannie-book-codes-before-load
+194500 modal on
+195000 key f7
+196000 shotov mannie-book-codes-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot mannie-book-codes-after-load
+201000 click 10 300
+205000 click 168 293
+209000 click 630 300
+213000 click 324 320
+217000 click 320 240
+221000 click 630 300
+225000 click 630 300
+252000 shot mannie-book-codes-greeting
+283000 shot mannie-book-codes-counter
+286000 click 193 110
+290000 click 450 175
+294000 click 124 252
+298000 click 320 240
+302000 click 509 297
+306000 click 320 240
+337000 shot mannie-book-codes-film
+361000 shot mannie-book-codes-result
+364000 key f8
+366000 click 218 403
+370000 shot mannie-book-codes-saved

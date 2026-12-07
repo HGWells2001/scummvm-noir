@@ -285,6 +285,12 @@ Usare questo salvataggio con `office-safe-combo.scenario`. La combinazione è in
 
 Incorporare questo salvataggio in `office-safe-book.scenario`. Il replay apre la cassaforte e legge il libro di Max. F8 salva al frame 45 di `JO001.DIR` con `gGotBook=1`, `gBookStoreClosed=0` e la voce 3 del diario. Usare il salvataggio con `office-safe-reel.scenario` per raccogliere la bobina e il contante. F8 salva allo stesso frame con `gFilmReel=1`, `gGotCash=1` e la voce 78 del diario.
 
+### Libreria di Mannie aperta
+
+Usare il salvataggio di `office-safe-reel.scenario` con `office-to-mannie.scenario`. Il replay attraversa agenzia, scale e strada con `gBookStoreClosed=0` e salva al frame 26 di `MB201202.DIR` (ID 100).
+
+Incorporare questo salvataggio in `mannie-book-codes.scenario`. Il replay entra nella libreria, lascia terminare il colloquio, esamina entrambi i libri e riproduce il filmato 304. F8 salva al frame 156 di `MB201202.DIR` con `gGotBookCodes=1` e le voci 4 e 5 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
