@@ -313,9 +313,17 @@ Con il medesimo salvataggio del telefono, `watkins-vault-timeout.scenario` atten
 
 Usare il salvataggio di `watkins-outcome.scenario` con `alicia-photo.scenario`. Il replay apre il fascicolo nella scrivania e raccoglie la fotografia. F8 salva al frame 421 di `JO001002.DIR` con `gGotAliciaPhoto=1` e la voce 81 del diario.
 
-Con questo salvataggio, `alicia-home-movie.scenario` installa la bobina, accende il proiettore e scopre lo schermo. Il replay attende il filmato 220 e salva al frame 102 di `JO001003.DIR` (ID 22) con `gHomeMovie=1`, `gFilmReel=0` e la voce 64 del diario.
+Per preparare anche l’accesso laterale allo Scheherazade, usare `alicia-photo-and-matchbook.scenario` a partire da `watkins-outcome.scenario`. Il percorso esamina la scatola di fiammiferi nel cassetto centrale e raccoglie la fotografia. F8 salva al frame 421 di `JO001002.DIR` con `gSawMatchBook=1`, `gGotAliciaPhoto=1` e le voci 28 e 81 del diario. Lo scenario del filmato domestico funziona anche con questo salvataggio.
+
+Con il salvataggio della fotografia, `alicia-home-movie.scenario` installa la bobina, accende il proiettore e scopre lo schermo. Il replay attende il filmato 220 e salva al frame 102 di `JO001003.DIR` (ID 22) con `gHomeMovie=1`, `gFilmReel=0` e la voce 64 del diario.
 
 Con il salvataggio del filmato domestico, `alicia-to-scheherazade.scenario` apre la valigetta, registra l’IOU, apre la mappa e riproduce il viaggio. F8 salva al frame 11 di `SC401.DIR` (ID 110) con `gGotIOU=1` e la voce 74 del diario.
+
+### Dati dei CD in cartelle separate
+
+Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.
+
+Con il salvataggio del filmato domestico e `alicia-to-scheherazade.scenario`, la build ha riconosciuto l’edizione italiana, caricato l’ufficio dal CD 1, riprodotto il viaggio e aperto `SC401.DIR` dal CD 2. Con entrambe le configurazioni, il filmato di viaggio comincia a 245000 ms e l’arrivo è a 259788 ms. L’immagine all’arrivo ha SHA-256 `b101c6a0c6fbcd06d471b20d636ed68ff81592ee1d50d63d5dad264e05766e23` in entrambi i replay. Il salvataggio è al frame 11 del filmato 110 con 43 voci del diario. I due percorsi erano accessibili contemporaneamente.
 
 ### Uscita audio dell'introduzione
 
