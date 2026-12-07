@@ -1,6 +1,6 @@
 # Attività aperte
 
-1. Riprendere dalla scrivania dopo la conclusione di Pegasus, al frame 77 di `JO001002.DIR`. Charlie e Pegasus sono conclusi. Raccogliere la chiave del deposito bagagli e proseguire con il caso di Max. La casa di Max è accessibile dalla mappa e il replay ha già raggiunto l’interno dell’appartamento. Verificare gli altri casi e i finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
+1. Riprendere nell’appartamento di Max al frame 24 di MA226228.DIR. Charlie e Pegasus sono conclusi e il salvataggio contiene entrambe le chiavi. Verificare gli indizi a casa di Max, gli altri casi e i finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
 2. Registrare il primo avvio, confrontare con il proiettore originale e verificare quali risorse provengono dai diversi CD. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
 3. Verificare resa grafica, audio, video, cursori, animazioni, hotspot e transizioni in tutte le aree. Coprire condizioni positive e negative di navigazione.
 4. Verificare la progressione Lingo, gli enigmi, il diario, le eventuali operazioni d'inventario, gli eventi opzionali, i dialoghi e tutti i finali presenti nei dati.

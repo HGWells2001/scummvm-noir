@@ -217,6 +217,10 @@ Con quel salvataggio, `pegasus-outcome.scenario` entra nel ripostiglio e attiva 
 
 Dal salvataggio dopo il taxi, `office-map-max.scenario` usa il riquadro di Max e raggiunge `MA221.DIR` (ID 90). F8 salva al frame 116. Lo scenario `max-apartment.scenario` attraversa le scale di servizio e passa a `MA226228.DIR`. F8 salva al frame 24 (ID 91) con `gVisitMax=1`. I nomi delle destinazioni seguono lo stato di gioco osservato nei filmati originali.
 
+Incorporare il salvataggio di `pegasus-outcome.scenario` in `office-desk-keys.scenario`. Il replay apre il cassetto e raccoglie le due chiavi. F8 salva al frame 287 di `JO001002.DIR` con `gGotAptKey=1`, `gGotBaggageKey=1` e le voci 76 e 75 del diario.
+
+Usare questo salvataggio con `office-keys-to-max.scenario`. Il replay sale alla mappa e salva al frame 116 di `MA221.DIR`. Il replay successivo con `max-apartment.scenario` salva al frame 24 di `MA226228.DIR` e conserva le chiavi, i due esiti e le diciassette voci del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

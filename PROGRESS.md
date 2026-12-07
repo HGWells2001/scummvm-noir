@@ -1,6 +1,6 @@
 # Noir in ScummVM
 
-Stato **INCOMPLETO**. Il supporto sperimentale dell’edizione Windows italiana usa il runtime Director 5. La build riconosce i dati originali e riproduce l’introduzione, l’ufficio e parte del caso di Charlie.
+Stato **INCOMPLETO**. Il supporto sperimentale dell’edizione Windows italiana usa il runtime Director 5. La build riconosce i dati originali e riproduce l’introduzione, l’ufficio e la conclusione dei casi Charlie e Pegasus.
 
 ## Build e verifiche
 
@@ -16,13 +16,13 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 - Dall’ufficio dopo il caso di Charlie si accende la radio e si registra il bollettino su Agnes. La mappa consente di raggiungere Santa Anita. Il percorso apre il portone, riproduce il filmato di Eddie fino al ritorno alle scuderie, apre il box e registra l’indizio della siringa. Il replay esamina altri due documenti nel box, riproduce il viaggio e raggiunge la villa Winthrop. Passa dal cancello alla finestra, raggiunge lo studio e registra il contratto. Il filmato del personale della villa torna al corridoio e il salvataggio conserva entrambe le voci del diario. Il replay esce dalla finestra, torna in taxi e usa la mappa per viaggiare a Manorwood. Riproduce il filmato del guardiano, torna in bus e raccoglie la bottiglia dal ripostiglio. Il secondo viaggio a Manorwood permette di entrare nell’ufficio di Pollock, raccogliere la fiala e rispondere al telefono. Il replay raggiunge il ripostiglio, riproduce il filmato finale del caso Pegasus e torna all’ufficio con i due esiti registrati.
 
-- Un percorso dalla mappa raggiunge anche la casa di Max e salva nell’appartamento in `MA226228.DIR`.
+- Dopo Pegasus il replay apre il cassetto della scrivania e raccoglie le chiavi del deposito bagagli e dell’appartamento di Joan. Il tragitto dalla mappa conserva entrambe le chiavi fino all’appartamento di Max.
 
 ## Bug e punto di ripresa
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere dal salvataggio al frame 77 di `JO001002.DIR` ottenuto con `devtools/noir/pegasus-outcome.scenario`. I casi Charlie e Pegasus sono verificati fino al ritorno in ufficio. Il salvataggio registra entrambi gli esiti e quindici voci del diario. Proseguire con il caso di Max, a partire dalla scrivania e dalla chiave del deposito bagagli. La procedura e le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). Gli altri casi, la partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere dal frame 24 di `MA226228.DIR`, ottenuto con `devtools/noir/max-apartment.scenario` dopo `office-desk-keys.scenario` e `office-keys-to-max.scenario`. Il salvataggio contiene i due esiti, entrambe le chiavi e diciassette voci del diario. Proseguire con gli indizi a casa di Max. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). Gli altri casi, la partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 
