@@ -259,6 +259,8 @@ Usare il salvataggio all’ingresso dello studio con `bradbury-office-light.scen
 
 Usare il salvataggio del corridoio con `bradbury-to-roof.scenario`. Il percorso apre le scale superiori e F8 salva al frame 4 di `BB506507.DIR` (ID 44). `bradbury-skylight.scenario` esamina il lucernario e salva al frame 119 con `gRoofReturn=1` e la voce 43 del diario.
 
+Incorporare il salvataggio del tetto in `bradbury-roof-to-office.scenario`. Il replay scende, attraversa i piani e torna in taxi. F8 salva al frame 148 di `JO001.DIR` con `gRoofReturn=1` e ventisei voci del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
