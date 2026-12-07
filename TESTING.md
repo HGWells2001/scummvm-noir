@@ -333,6 +333,10 @@ Usare il salvataggio della radio con `alicia-map-joan.scenario`. Il percorso rag
 
 Con il salvataggio all’arrivo, `alicia-outcome.scenario` usa l’ascensore e apre l’appartamento di Joan. Il replay trova la spilla nell’armadio, riproduce il filmato 281 e legge il giornale in ufficio. F8 salva al frame 11 di `JO001002.DIR` con `gAliciaWin=1`, `gLatestHeadline=3`, la voce 22 del diario e i quattro esiti precedenti.
 
+### Telefonate del sindaco e di Agnes
+
+Usare il salvataggio al giornale di Alicia con `agnes-second-call.scenario`. Il replay esce dalla porta dell’ufficio e rientra dal pianerottolo per attivare la telefonata del sindaco. Ripete il percorso per ricevere la chiamata di Agnes. F8 salva al frame 93 di `JO001002.DIR` con `gMayorCall=0`, `gAgnesCall=1`, il ritratto di Niles e cinque esiti.
+
 ### Dati dei CD in cartelle separate
 
 Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.
