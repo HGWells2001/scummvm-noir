@@ -117,6 +117,10 @@ Per verificare lo script di un fotogramma, usare `python devtools/noir/inspect-d
 
 Usare `devtools/noir/charlie-calendar.scenario` con il salvataggio ottenuto all'ingresso di `CT604606.DIR`. Lo scenario interagisce con il laboratorio dopo il filmato di Charlie, esamina il calendario e registra l'indirizzo del magazzino. La cattura `lab-calendar-clue` mostra l'indizio. Aggiungere `294000 key f8` e `296000 click 218 403` per scrivere il salvataggio. Il file prodotto misura 333 byte e riporta due voci del diario. Il salvataggio all'ingresso del laboratorio ne riporta zero. In una directory di prova nuova, F7 con `office-load.scenario` e il file incorporato ha ripristinato il fotogramma del calendario. Aggiungendo `201000 key f8` e `203000 click 218 403`, il secondo replay ha riscritto un file identico byte per byte (`0fe8c36238ea2c84d8acd61ae75683aca0c131da539592c7740202da4e42ff78`).
 
+### Arrivo all'Eastern Pacific Warehouse
+
+Usare `devtools/noir/charlie-warehouse.scenario` con il salvataggio del calendario, la baseline da 200 secondi e `splice --tail 6000 --extend-idle --embed-save PATH`. Il replay passa alla difficoltà facile con il comando nativo del gioco e conferma i messaggi nella finestra di dialogo. Il calendario in questa modalità permette di selezionare la destinazione. ScummVM riproduce il viaggio e carica `WH620.DIR` (CD 1). La cattura `warehouse-arrival` mostra il camion davanti al magazzino. Il percorso a difficoltà media tramite la mappa resta da provare.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
