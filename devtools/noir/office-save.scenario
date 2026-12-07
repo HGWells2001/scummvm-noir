@@ -1,0 +1,6 @@
+# Italian Windows release, 640×480 stage, 200-second startup recording.
+# Confirm the stage timing against your recording before replay.
+194000 modal on
+195000 key f8
+196500 click 218 403
+197500 shotov office-saved

@@ -1,0 +1,17 @@
+# Use the Bradbury stairwell save with splice --embed-save and --extend-idle.
+193000 click 470 325
+194000 shot bradbury-before-load
+194500 modal on
+195000 key f7
+196000 shotov bradbury-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot bradbury-after-load
+201000 click 240 240
+203000 shot stair-landing
+205000 click 305 180
+207000 shot stairs-exit-door
+209000 click 253 315
+211000 shot stairs-exit-open
+213000 click 280 232
+218000 shot street-after-stairs

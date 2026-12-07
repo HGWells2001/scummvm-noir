@@ -1,0 +1,100 @@
+# Verifica di Noir
+
+La prova di base su ScummVM 2026.3.0 ha restituito «unknown game variant» per la cartella italiana. La stessa prova va ripetuta sul binario ricompilato.
+
+Da MSYS2 MINGW64 nella radice del checkout:
+
+```sh
+mkdir -p noir-build
+cd noir-build
+../configure --disable-all-engines --enable-engine=director --disable-debug --disable-updates
+make -j8
+```
+
+In PowerShell:
+
+```powershell
+& .\noir-build\scummvm.exe --detect '--path=D:\Giochi scumm\Noir'
+```
+
+Risultati della build del 6 dicembre 2026:
+
+- `--detect` ha restituito `director:noir` con `Windows/Italian` sulla cartella unificata e sul primo CD montato come F:.
+- `--add` ha creato `noir-win-it` con lingua `it`.
+- Una cartella contenente soltanto NOIR.EXE ha restituito il rilevamento generico Director.
+- `make test` ha completato 424 test generali. Ripetere per l'edizione già presente a monte quando sarà disponibile.
+
+Per una prova di avvio usare un file di configurazione isolato con `--config`. Aggiungere il gioco con `--add` e la stessa directory, avviare il target restituito e annotare le transizioni osservate. Eseguire una partita completa, segnando separatamente il risultato delle prove di rendering, audio, filmati, input, puzzle, salvataggi e finali.
+
+Il target `noir-win-it` evidenziava una finestra di errore per la chiamata `open` a SPLAY. Dopo il cambio da nome del target a ID del gioco, la finestra ha mostrato più fotogrammi della sequenza introduttiva, inclusi il titolo e Hollywoodland. Restano da verificare la sincronizzazione audio, le regole di salto dei filmati e tutti gli stati interattivi.
+
+L'introduzione è arrivata all'ufficio. I clic nella prima scena hanno aperto la visuale della scrivania, del telefono e del giornale.
+
+## Confronto delle risorse dei CD
+
+Passare a `devtools/noir/Compare-DiscResources.ps1` le cartelle dei due CD montati e la cartella unificata:
+
+```powershell
+& .\devtools\noir\Compare-DiscResources.ps1 -Disc1 F:\ -Disc2 E:\ `
+    -GameDirectory 'D:\Giochi scumm\Noir'
+```
+
+Il controllo è di sola lettura. Su questa edizione ha trovato 121 percorsi, zero risorse mancanti e sei conflitti tra i due CD. In ogni conflitto, la copia locale coincide con quella del CD 2.
+
+## Avvio in background su Windows
+
+Usare una cartella temporanea esistente per il parametro `ScratchDirectory` e includere nel PATH le DLL della build. `ExtraPath` può indicare l'installazione di ScummVM che contiene i dati comuni.
+
+```powershell
+& .\devtools\noir\Test-HeadlessStartup.ps1 -ScummVM .\noir-build\scummvm.exe `
+    -GameDirectory 'D:\Giochi scumm\Noir' -ScratchDirectory 'D:\scummvm-noir\noir-build' `
+    -ExtraPath 'D:\ScummVM'
+```
+
+Il test usa SDL Surface e i driver fittizi di SDL. Crea una configurazione isolata, aggiunge il gioco, esegue i primi fotogrammi e lascia log e PNG nella cartella della prova. Il 7 dicembre 2026 ha generato 18 fotogrammi. La prova copre il rilevamento e l'inizio del proiettore. Per le interazioni serve una sequenza di eventi, e per l'uscita audio serve un driver reale.
+
+Prima della correzione di instradamento, il tracciamento di Director ha consegnato F8 (codice 100) a `DIALOG.DIR` mentre era visibile l'ufficio. Una seconda esecuzione ha registrato chiamate FileIO ma la directory di salvataggio di prova non conteneva un file. Le prove F8/F7 riuscite sono riportate qui sotto.
+
+La build con `--enable-eventrecorder` ha registrato e riprodotto il breve avvio senza finestra. Per riprodurre la prova usare `--debugflags=fewframesonly,eventrec,events` insieme a `--record-mode=record` o `--record-mode=fast_playback`. Passare il nome della registrazione con `--record-file-name` e la cartella di prova con `--savepath`. Il comando `splice` di `devtools/event_recorder_tool.py` accetta azioni a tempi di gioco in millisecondi. Scegliere F8 dopo l'inizio del primo fotogramma e prima della fine della registrazione.
+
+Esito verificato sulla registrazione locale: entrambe le firme sono accettate, F8 raggiunge `NOIR.EXE` con codice 100 e la cattura PNG viene scritta. La prova copre l'invio dei tasti in background, prima dell'arrivo nell'ufficio.
+
+La registrazione estesa con `--record-duration=200000` ha raggiunto l'ufficio e prodotto 200013 ms di eventi. Il file è riproducibile anche se il gioco attende una conferma all'uscita. Il recorder finalizza il file e lascia mixer e timer attivi fino allo smontaggio normale.
+
+Nel playback da avvio normale, F8 raggiunge `JO001.DIR` e apre il dialogo di salvataggio. Confermando il nome suggerito da Noir, la build ha scritto `noir-win-it-SAVED001.TXT` (329 byte, intestazione `NOIRSAVED`). Le registrazioni, i log, le immagini e i salvataggi di prova sono rimasti fuori dal repository.
+
+Il caricamento è stato provato in una seconda sessione con lo stesso salvataggio inserito nell'intestazione di Event Recorder. Dopo un clic sulla scrivania, F7 ha aperto il dialogo da `JO001002.DIR`. Selezionando il file, FileIO ha letto tutti i 329 byte e lo stage è tornato a `JO001.DIR`. Il PNG a 640×480 dopo il caricamento ha lo stesso SHA-256 del fotogramma della scena salvata (`17f294d5ac79ccf4837088aa22c821a858f6d2b37400cd0d0973f5e0120f9482`). Il PNG della scrivania aveva un digest diverso. Sono ancora da provare salvataggi successivi e il ripristino dello stato degli enigmi.
+
+Per ripetere la prova registrare almeno 200 secondi con SDL Surface, Event Recorder e i driver SDL fittizi. Usare `devtools/noir/office-save.scenario` con `splice` e riprodurre il risultato. Preparare poi `office-load.scenario` con `splice --embed-save PATH`, passando il salvataggio effettivo prodotto nella prima riproduzione. Verificare sempre i tempi sulla propria baseline e usare una cartella di salvataggio isolata. I due scenari documentano i tempi e le coordinate usati nella prova a 640×480. La riproduzione di caricamento ha scritto le catture attese prima di essere terminata dal timeout mentre il gioco attendeva l'uscita.
+
+### Salvataggio incompleto
+
+Lo stesso scenario F7 è stato riprodotto con un file `NOIRSAVED` troncato a 20 byte. FileIO ha restituito `kErrorIO` (−36) e lo stage è rimasto su `JO001002.DIR`. I PNG della scrivania prima e dopo il tentativo hanno lo stesso SHA-256 (`a4aca1ad442c4be9f18da516c730e3c3c929aae116c885ba1cec4595985421f1`). La stessa build ha caricato il file completo da 329 byte e ripristinato il fotogramma verificato sopra.
+
+### Diario e ripostiglio
+
+Con una baseline di 240 secondi, `devtools/noir/office-diary.scenario` entra nella vista della scrivania, raggiunge il cassetto a sinistra e seleziona il diario. Director passa da `JO001002.DIR` a `JOURNAL.DIR` e i PNG a 640×480 mostrano la copertina, il frontespizio italiano e la pagina successiva dopo il clic sul margine destro. In una prova separata, la porta del ripostiglio ha aperto `JO001003.DIR` e il clic successivo ha mostrato le mensole e il cappotto.
+
+### Interfono e uscita dall'ufficio
+
+Sulla stessa baseline, `devtools/noir/office-hallway.scenario` raggiunge l'interfono dalla scrivania e preme la leva. Le immagini mostrano il primo piano, lo spostamento della leva e la spia accesa. Il log registra lo script 111 di `JO001002.DIR`, che imposta la condizione per l'uscita e avvia il messaggio della segretaria. La prova con SDL fittizio verifica il comando di riproduzione e lo stato visivo.
+
+Usare `splice --tail 6000 --extend-idle` per questo scenario. L'opzione ripete i record di timer, aggiornamento dello schermo e polling degli ultimi dieci secondi della baseline dopo la fine della registrazione. A 245 secondi il replay mostra la porta d'uscita. I clic successivi la aprono e il passaggio carica `JO005006.DIR`. La cattura finale mostra l'ingresso della Tucker Detective Agency. Il tempo sintetico permette di verificare la transizione. Per misurare la durata audio occorre una registrazione con tempo originale e audio in uscita.
+
+### Ripristino della scena dopo l'uscita
+
+Per salvare all'ingresso della Tucker Detective Agency, aggiungere a `office-hallway.scenario` `271000 key f8` e `272500 click 218 403` e ripetere `splice --tail 6000 --extend-idle`. Il replay ha scritto un `noir-win-it-SAVED001.TXT` da 327 byte in una directory di prova separata. Il recorder cerca anche il file della riproduzione nella directory `--savepath`. Per la prova di caricamento, usare `office-load.scenario` sulla baseline da 200 secondi con `--embed-save` e questo salvataggio. F7 ha caricato `JO005006.DIR` dalla scrivania. Il PNG ripristinato coincide con quello della scena raggiunta a piedi (`068066ead058a3c68c8dc87a03c3f1069c4ea69776caa1b475c8e195fcd251fe`).
+
+### Reception e vano scala
+
+Dopo il ripristino all'ingresso dell'agenzia, `devtools/noir/agency-stairwell.scenario` apre la porta della reception e attraversa i corridoi. Usare la baseline da 200 secondi con `splice --tail 6000 --extend-idle --embed-save PATH`, passando il salvataggio effettivo dell'agenzia. L'ultimo clic passa da `JO005006.DIR` a `JO007.DIR`. La cattura mostra la scala del Bradbury. Con la correzione di `listSavefiles`, F7 ha elencato e letto i 327 byte del salvataggio incorporato in una cartella di prova inizialmente priva di salvataggi. Prima della correzione la stessa prova si fermava nella finestra di caricamento senza poter selezionare il file.
+
+### Dal Bradbury alla strada
+
+Aggiungere `240000 key f8` e `242000 click 218 403` allo scenario `agency-stairwell.scenario` per creare il salvataggio del vano scala. La prova ha scritto un salvataggio di 328 byte. Usare quel file con `--embed-save`, `--tail 6000` e `--extend-idle` per `devtools/noir/bradbury-street.scenario`. F7 ha ripristinato `JO007.DIR` partendo da una directory di prova senza salvataggi su disco. La sequenza scende la scala, apre la porta a vetri e carica `JO010.DIR`. La cattura finale mostra la strada, con SHA-256 `987f7ac22a2caa8b4413773f17072fe284e8f8fd662b892f99b74cacfb03c140`.
+
+### Uscita audio dell'introduzione
+
+Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
+
+La suite standard passa con 424 test. Il runner CxxTest nella build separata con Event Recorder non si collega perché non include le implementazioni del recorder richieste dal backend. La verifica del recorder usa il binario di ScummVM e il playback reale.

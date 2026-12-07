@@ -1,0 +1,537 @@
+diff --git a/backends/saves/recorder/recorder-saves.cpp b/backends/saves/recorder/recorder-saves.cpp
+index 2d871825f0e0236a1855b86b89b091923e5dd31f..18e4abe66db0a9710e8a2ba86da8eb2a52398391 100644
+--- a/backends/saves/recorder/recorder-saves.cpp
++++ b/backends/saves/recorder/recorder-saves.cpp
+@@ -28,6 +28,6 @@ Common::InSaveFile *RecorderSaveFileManager::openForLoading(const Common::String
+ 	return result;
+ }
+ 
+-Common::StringArray RecorderSaveFileManager::listSaveFiles(const Common::String &pattern) {
++Common::StringArray RecorderSaveFileManager::listSavefiles(const Common::String &pattern) {
+ 	return g_eventRec.listSaveFiles(pattern);
+ }
+diff --git a/backends/saves/recorder/recorder-saves.h b/backends/saves/recorder/recorder-saves.h
+index 47a30dcd7ae8b1f44e20f0377452819d75d53538..ea1b71075735a04ae3843c6c9337fe838a0d320d 100644
+--- a/backends/saves/recorder/recorder-saves.h
++++ b/backends/saves/recorder/recorder-saves.h
+@@ -28,8 +28,9 @@
+  * Provides a savefile manager implementation for event recorder.
+  */
+ class RecorderSaveFileManager : public DefaultSaveFileManager {
+-	virtual Common::StringArray listSaveFiles(const Common::String &pattern);
+-	virtual Common::InSaveFile *openForLoading(const Common::String &filename);
++public:
++	Common::StringArray listSavefiles(const Common::String &pattern) override;
++	Common::InSaveFile *openForLoading(const Common::String &filename) override;
+ };
+ 
+ #endif
+diff --git a/base/commandLine.cpp b/base/commandLine.cpp
+index 7562d9392a046a89748ff7d7701ccec8196a6011..f72cb8aab5d5c31ffedbbce01842bd5eed764bc5 100644
+--- a/base/commandLine.cpp
++++ b/base/commandLine.cpp
+@@ -213,6 +213,7 @@ static const char HELP_STRING4[] =
+ 	"  --record-mode=MODE       Specify record mode for event recorder (record, playback,\n"
+ 	"                           fast_playback, info, update, passthrough [default])\n"
+ 	"  --record-file-name=FILE  Specify record file name\n"
++	"  --record-duration=NUM    Finalize and request quit after NUM ms in record mode\n"
+ 	"  --disable-display        Disable any gfx output. Used for headless events\n"
+ 	"                           playback by Event Recorder\n"
+ 	"  --screenshot-period=NUM  When recording, trigger a screenshot every NUM milliseconds\n"
+@@ -394,6 +395,7 @@ void registerDefaults() {
+ #endif
+ 	ConfMan.registerDefault("record_mode", "none");
+ 	ConfMan.registerDefault("record_file_name", "record.bin");
++	ConfMan.registerDefault("record_duration", 0);
+ 
+ 	ConfMan.registerDefault("gui_saveload_chooser", "grid");
+ 	ConfMan.registerDefault("gui_saveload_last_pos", "0");
+@@ -834,6 +836,9 @@ Common::String parseCommandLine(Common::StringMap &settings, int argc, const cha
+ 			DO_LONG_OPTION("record-file-name")
+ 			END_OPTION
+ 
++			DO_LONG_OPTION_INT("record-duration")
++			END_OPTION
++
+ 			DO_LONG_COMMAND("list-records")
+ 			END_COMMAND
+ 
+diff --git a/common/recorderfile.cpp b/common/recorderfile.cpp
+index 93091507588c2070f6e6bf679508e54b1b0ecc1a..da3fdade2c157b824adf064d09cee47030a010be 100644
+--- a/common/recorderfile.cpp
++++ b/common/recorderfile.cpp
+@@ -366,6 +366,12 @@ RecorderEvent PlaybackFile::getNextEvent() {
+ 			case kScreenshotCommandTag:
+ 				g_eventRec.processScreenshotCommand(readString(header.len));
+ 				break;
++			case kOverlayScreenshotCommandTag:
++				g_eventRec.processOverlayScreenshotCommand(readString(header.len));
++				break;
++			case kModalCommandTag:
++				g_eventRec.processModalCommand(readString(header.len));
++				break;
+ 			default:
+ 				_readStream->skip(header.len);
+ 				break;
+@@ -473,6 +479,8 @@ void PlaybackFile::saveScreenShot(const Graphics::ManagedSurface &screen, const
+ }
+ 
+ void PlaybackFile::saveScreenShot(const Graphics::Surface &screen, const byte md5[16]) {
++	if (_mode == kClosed)
++		return;
+ 	dumpRecordsToFile();
+ 	_writeStream->writeUint32BE(kMD5Tag);
+ 	_writeStream->writeUint32BE(16);
+@@ -580,6 +588,8 @@ void PlaybackFile::writeRandomRecords() {
+ }
+ 
+ void PlaybackFile::writeEvent(const RecorderEvent &event) {
++	if (_mode == kClosed)
++		return;
+ 	assert(_mode == kWrite);
+ 	_recordCount++;
+ 	_tmpRecordFile.writeByte(event.recordedtype);
+@@ -775,6 +785,8 @@ void PlaybackFile::skipHeader() {
+ }
+ 
+ void PlaybackFile::addSaveFile(const String &fileName, InSaveFile *saveStream) {
++	if (_mode == kClosed)
++		return;
+ 	uint oldPos = saveStream->pos();
+ 	saveStream->seek(0);
+ 	_header.saveFiles[fileName].buffer = (byte *)malloc(saveStream->size());
+diff --git a/common/recorderfile.h b/common/recorderfile.h
+index 48f62c2336919a23a726325a503231cf834ecfd7..3e40da68989586cc041756406db366dbcc234e25 100644
+--- a/common/recorderfile.h
++++ b/common/recorderfile.h
+@@ -122,7 +122,9 @@ class PlaybackFile {
+ 		kSaveRecordNameTag = MKTAG('S','N','A','M'),
+ 		kSaveRecordBufferTag = MKTAG('S','B','U','F'),
+ 		kMD5Tag = MKTAG('M','D','5',' '),
+-		kScreenshotCommandTag = MKTAG('S','H','O','T')
++		kScreenshotCommandTag = MKTAG('S','H','O','T'),
++		kOverlayScreenshotCommandTag = MKTAG('O','S','H','T'),
++		kModalCommandTag = MKTAG('M','O','D','L')
+ 	};
+ 	struct ChunkHeader {
+ 		FileTag id;
+diff --git a/devtools/event_recorder_tool.py b/devtools/event_recorder_tool.py
+index e01a4d0a6f5581f09faf87358426f34999689618..9aa15b24171c402c6014f6d614d0474e64c52226 100644
+--- a/devtools/event_recorder_tool.py
++++ b/devtools/event_recorder_tool.py
+@@ -4,23 +4,27 @@
+ # common/recorderfile.cpp).
+ #
+ #   event_recorder_tool.py info FILE
+-#   event_recorder_tool.py splice BASELINE SCRIPT OUTPUT [--set KEY=VALUE] [--tail MS] [--keep-checks]
++#   event_recorder_tool.py splice BASELINE SCRIPT OUTPUT [--set KEY=VALUE] [--tail MS] [--extend-idle] [--keep-checks]
+ #   event_recorder_tool.py roundtrip FILE
+ #
+ # "splice" takes a baseline recording (a headless run without any input, see
+-# HEADLESS.md) and inserts the input events and screenshot commands listed in
++# TESTING.md) and inserts the input events and screenshot commands listed in
+ # SCRIPT at the requested game times. Script lines look like:
+ #
+ #   1000  move 320 240
+ #   +500  click 100 200          # button down, 100 ms hold, button up
+ #   +0    key a
+ #   +2000 shot after_click       # saves <screenshotpath>/after_click.png
++#   +0    shotov dialog          # the GUI overlay (a modal dialog) as <screenshotpath>/dialog.png
++#   +0    modal on               # the recorder stays active inside modal dialogs (input and time
++#                                # reach them); "modal off" restores the default
+ #
+ # The time is milliseconds of game (recorder) time, absolute or, with a
+ # leading '+', relative to the previous line.
+ 
+ import argparse
+ import gzip
++from pathlib import Path
+ import struct
+ import sys
+ 
+@@ -104,7 +108,7 @@ class RecorderFile:
+ 		# Header sections: the length of a section covers its children.
+ 		while pos + 8 <= len(d):
+ 			tag = d[pos:pos + 4]
+-			if tag in (b"EVNT", b"THMB", b"MD5 ", b"SHOT"):
++			if tag in (b"EVNT", b"THMB", b"MD5 ", b"SHOT", b"OSHT", b"MODL"):
+ 				break
+ 			length = struct.unpack_from(">I", d, pos + 4)[0]
+ 			payload = d[pos + 8:pos + 8 + length]
+@@ -238,6 +242,9 @@ def quit_record(t):
+ 	return Record(RT_NORMAL, raw, t, EV_QUIT)
+ 
+ 
++CHUNK_KINDS = {"shot": b"SHOT", "shotov": b"OSHT", "modal": b"MODL"}
++
++
+ class Step:
+ 	def __init__(self, time, kind, builder=None, name=None):
+ 		self.time = time
+@@ -315,33 +322,70 @@ def make_steps(t, cmd, args):
+ 		if "/" in name or "\\" in name:
+ 			raise ValueError("screenshot names must not contain a path")
+ 		return [Step(t, "shot", name=name)]
++	if cmd == "shotov":
++		name = args[0]
++		if "/" in name or "\\" in name:
++			raise ValueError("screenshot names must not contain a path")
++		return [Step(t, "shotov", name=name)]
++	if cmd == "modal":
++		if not args or args[0] not in ("on", "off"):
++			raise ValueError("modal needs on or off")
++		return [Step(t, "modal", name=args[0])]
+ 	if cmd == "quit":
+ 		return [Step(t, "input", lambda tt: [quit_record(tt)])]
+ 	raise ValueError("unknown command '%s'" % cmd)
+ 
+ 
+-def splice(rf, steps, tail, keep_checks):
++def extend_idle_clock(rf, until):
++	clock = [item.record for item in rf.items if item.record and
++	         item.record.kind in (RT_TIMER, RT_SCREENUPDATE, RT_POLL)]
++	if not clock:
++		raise ValueError("baseline has no clock records")
++	last = max(record.time for record in clock)
++	if until <= last:
++		return
++	period = min(last, 10000)
++	if period <= 0 or until > 0xffffffff:
++		raise ValueError("cannot extend the baseline to %d ms" % until)
++	pattern = [record for record in clock if last - period < record.time <= last]
++	if not {RT_TIMER, RT_SCREENUPDATE, RT_POLL}.issubset(record.kind for record in pattern):
++		raise ValueError("baseline tail is missing timer, screen update, or poll records")
++	for offset in range(period, until - last + period, period):
++		for record in pattern:
++			time = record.time + offset
++			if time > until:
++				break
++			raw = struct.pack(">BI", record.kind, time)
++			rf.items.append(Item(record=Record(record.kind, raw, time)))
++
++
++def splice(rf, steps, tail, keep_checks, extend_idle=False):
+ 	steps = sorted(steps, key=lambda s: s.time)
+ 	last_time = steps[-1].time if steps else 0
++	if extend_idle:
++		# Leave room for a poll or screen update just after the requested end.
++		extend_idle_clock(rf, last_time + tail + 1000)
+ 	out = []
+ 	queue = list(steps)
+ 	for item in rf.items:
+ 		if item.record is None:
+ 			if item.chunk[0] in (b"MD5 ", b"THMB") and not keep_checks:
+ 				continue
+-			if item.chunk[0] == b"SHOT":
++			if item.chunk[0] in (b"SHOT", b"OSHT", b"MODL"):
+ 				continue
+ 			out.append(item)
+ 			continue
+ 		r = item.record
++		out.append(item)
+ 		if r.kind == RT_POLL:
++			# The dispatcher records the poll marker before dispatching its input.
+ 			while queue and queue[0].kind == "input" and queue[0].time <= r.time:
+ 				for rec in queue.pop(0).builder(r.time):
+ 					out.append(Item(record=rec))
+-		out.append(item)
+ 		if r.kind == RT_SCREENUPDATE:
+-			while queue and queue[0].kind == "shot" and queue[0].time <= r.time:
+-				out.append(Item(chunk=(b"SHOT", queue.pop(0).name.encode("utf-8"))))
++			while queue and queue[0].kind in CHUNK_KINDS and queue[0].time <= r.time:
++				step = queue.pop(0)
++				out.append(Item(chunk=(CHUNK_KINDS[step.kind], step.name.encode("utf-8"))))
+ 		if not queue and r.kind in (RT_TIMER, RT_SCREENUPDATE, RT_POLL) and r.time >= last_time + tail:
+ 			break
+ 	if queue:
+@@ -365,16 +409,44 @@ def describe(rf):
+ 			kinds[item.record.kind] = kinds.get(item.record.kind, 0) + 1
+ 			if item.record.kind != RT_TIMEDATE:
+ 				last_time = max(last_time, item.record.time)
+-		elif item.chunk[0] == b"SHOT":
+-			shots.append((item.chunk[1].decode("utf-8"), last_time))
++		elif item.chunk[0] in (b"SHOT", b"OSHT", b"MODL"):
++			label = {b"SHOT": "screenshot", b"OSHT": "overlay screenshot", b"MODL": "modal"}[item.chunk[0]]
++			shots.append((label, item.chunk[1].decode("utf-8"), last_time))
+ 		elif item.chunk[0] == b"MD5 ":
+ 			checks += 1
+ 	for kind, count in sorted(kinds.items()):
+ 		print("records %-12s %d" % (KIND_NAMES.get(kind, kind), count))
+ 	print("duration: %d ms of game time" % last_time)
+ 	print("screenshot checks (MD5): %d" % checks)
+-	for name, t in shots:
+-		print("screenshot command: %s (after game time %d ms)" % (name, t))
++	for label, name, t in shots:
++		print("%s command: %s (after game time %d ms)" % (label, name, t))
++
++
++def embed_saves(rf, paths):
++	def chunk(tag, payload):
++		return tag + struct.pack(">I", len(payload)) + payload
++
++	saves = {}
++	for tag, payload in rf.header_chunks:
++		if tag != b"SAVE":
++			continue
++		pos = 0
++		while pos < len(payload):
++			kind, length = struct.unpack_from(">4sI", payload, pos)
++			end = pos + 8 + length
++			name_kind, name_length = struct.unpack_from(">4sI", payload, pos + 8)
++			if kind != b"RSAV" or name_kind != b"SNAM" or end > len(payload) or name_length > length - 8:
++				raise ValueError("invalid embedded save record")
++			name = payload[pos + 16:pos + 16 + name_length]
++			saves[name] = payload[pos:end]
++			pos = end
++
++	for path in paths:
++		name = path.name.encode("utf-8")
++		data = chunk(b"SNAM", name) + chunk(b"SBUF", path.read_bytes())
++		saves[name] = chunk(b"RSAV", data)
++	rf.header_chunks = [(tag, payload) for tag, payload in rf.header_chunks if tag != b"SAVE"]
++	rf.header_chunks.append((b"SAVE", b"".join(saves.values())))
+ 
+ 
+ def main():
+@@ -392,8 +464,12 @@ def main():
+ 	               help="override or add a game setting stored in the record header")
+ 	p.add_argument("--tail", type=int, default=1000,
+ 	               help="game ms to keep after the last step (default 1000)")
++	p.add_argument("--extend-idle", action="store_true",
++	               help="synthesize additional time from the baseline's final clock records")
+ 	p.add_argument("--keep-checks", action="store_true",
+ 	               help="keep the baseline's own screenshot MD5 checks")
++	p.add_argument("--embed-save", type=Path, action="append", default=[],
++	               help="include an existing save file in the recorded starting state")
+ 	args = ap.parse_args()
+ 
+ 	try:
+@@ -419,10 +495,12 @@ def main():
+ 						break
+ 				else:
+ 					rf.settings.append((key, value))
+-			splice(rf, parse_script(args.script), args.tail, args.keep_checks)
++			if args.embed_save:
++				embed_saves(rf, args.embed_save)
++			splice(rf, parse_script(args.script), args.tail, args.keep_checks, args.extend_idle)
+ 			rf.save(args.output)
+ 			print("wrote %s" % args.output)
+-	except (ValueError, OSError) as e:
++	except (ValueError, OSError, struct.error) as e:
+ 		print("error: %s" % e, file=sys.stderr)
+ 		sys.exit(1)
+ 
+diff --git a/gui/EventRecorder.cpp b/gui/EventRecorder.cpp
+index 778fce18abbdb8e71bf9a52948fa14c10b72c1c3..f7575650cb86f8063ebb720de6b9d8593dba5304 100644
+--- a/gui/EventRecorder.cpp
++++ b/gui/EventRecorder.cpp
+@@ -87,6 +87,7 @@ EventRecorder::EventRecorder() {
+ 	_lastMillis = 0;
+ 	_lastScreenshotTime = 0;
+ 	_screenshotPeriod = 0;
++	_recordDuration = 0;
+ 	_playbackFile = nullptr;
+ 	_recordFile = nullptr;
+ 	_playbackQuitPosted = false;
+@@ -296,6 +297,10 @@ void EventRecorder::processScreenUpdate() {
+ 		if (_nextEvent.recordedtype != Common::kRecorderEventTypeScreenUpdate) {
+ 			int numSkipped = 0;
+ 			while (true) {
++				// A modal dialog can redraw earlier than gameplay did in the
++				// baseline. Leave its pending input for the next event poll.
++				if (_recordModalDialog && _nextEvent.recordedtype == Common::kRecorderEventTypeNormal)
++					return;
+ 				_nextEvent = _playbackFile->getNextEvent();
+ 				if (_nextEvent.type == Common::EVENT_QUIT) {
+ 					postPlaybackQuit();
+@@ -474,6 +479,7 @@ void EventRecorder::init(const Common::String &recordFileName, RecordMode mode)
+ 		eventDispatcher->registerSource(this, false);
+ 	}
+ 	_screenshotPeriod = ConfMan.getInt("screenshot_period");
++	_recordDuration = MAX(0, ConfMan.getInt("record_duration"));
+ 	if (_screenshotPeriod == 0) {
+ 		_screenshotPeriod = kDefaultScreenshotPeriod;
+ 	}
+@@ -537,6 +543,18 @@ bool EventRecorder::openRecordFile(const Common::String &fileName) {
+ 	return true;
+ }
+ 
++static Common::String getRecordedHashKey(const ADGameFileDescription &fileDesc, const char *&hash) {
++	hash = fileDesc.md5;
++	const char *separator = strchr(hash, ':');
++	if (separator) {
++		hash = separator + 1;
++		// Old recordings already place the mode prefix immediately after the
++		// filename. The reader treats only the last 32 bytes as the digest.
++		return Common::String(fileDesc.fileName) + Common::String(fileDesc.md5, hash);
++	}
++	return fileDesc.fileName;
++}
++
+ bool EventRecorder::checkGameHash(const ADGameDescription *gameDesc) {
+ 	if (_playbackFile->getHeader().hashRecords.size() == 0) {
+ 		warning("Engine doesn't contain description table, skipping hash check");
+@@ -546,17 +564,21 @@ bool EventRecorder::checkGameHash(const ADGameDescription *gameDesc) {
+ 		if (fileDesc->md5 == nullptr)
+ 			continue;
+ 
+-		if (_playbackFile->getHeader().hashRecords.find(fileDesc->fileName) == _playbackFile->getHeader().hashRecords.end()) {
++		const char *hash;
++		Common::String key = getRecordedHashKey(*fileDesc, hash);
++		const auto &hashRecords = _playbackFile->getHeader().hashRecords;
++		auto recordedHash = hashRecords.find(key);
++		if (recordedHash == hashRecords.end()) {
+ 			warning("MD5 hash for file %s not found in record file", fileDesc->fileName);
+ 			debugC(1, kDebugLevelEventRec, "playback:action=\"Check game hash\" filename=%s filehash=%s storedhash=\"\" result=different", fileDesc->fileName, fileDesc->md5);
+ 			return false;
+ 		}
+-		if (_playbackFile->getHeader().hashRecords[fileDesc->fileName] != fileDesc->md5) {
+-			warning("Incorrect version of game file %s. Stored MD5 is %s. MD5 of loaded game is %s", fileDesc->fileName, _playbackFile->getHeader().hashRecords[fileDesc->fileName].c_str(), fileDesc->md5);
+-			debugC(1, kDebugLevelEventRec, "playback:action=\"Check game hash\" filename=%s filehash=%s storedhash=%s result=different", fileDesc->fileName, fileDesc->md5, _playbackFile->getHeader().hashRecords[fileDesc->fileName].c_str());
++		if (recordedHash->_value != hash) {
++			warning("Incorrect version of game file %s. Stored MD5 is %s. MD5 of loaded game is %s", fileDesc->fileName, recordedHash->_value.c_str(), hash);
++			debugC(1, kDebugLevelEventRec, "playback:action=\"Check game hash\" filename=%s filehash=%s storedhash=%s result=different", fileDesc->fileName, hash, recordedHash->_value.c_str());
+ 			return false;
+ 		}
+-		debugC(1, kDebugLevelEventRec, "playback:action=\"Check game hash\" filename=%s filehash=%s storedhash=%s result=equal", fileDesc->fileName, fileDesc->md5, _playbackFile->getHeader().hashRecords[fileDesc->fileName].c_str());
++		debugC(1, kDebugLevelEventRec, "playback:action=\"Check game hash\" filename=%s filehash=%s storedhash=%s result=equal", fileDesc->fileName, hash, recordedHash->_value.c_str());
+ 	}
+ 	return true;
+ }
+@@ -672,6 +694,18 @@ void EventRecorder::notifyPoll() {
+ 		event.time = _fakeTimer;
+ 		_recordFile->writeEvent(event);
+ 	}
++	if (_recordMode == kRecorderRecord && _recordDuration && _fakeTimer >= _recordDuration) {
++		_recordDuration = 0;
++		setFileHeader();
++		// Finalize through the real save manager without releasing the mixer or
++		// timer that the engine may still be using inside a playback loop.
++		_recordMode = kPassthrough;
++		_recordFile->close();
++		_recordMode = kRecorderRecord;
++		Common::Event quit;
++		quit.type = Common::EVENT_QUIT;
++		g_system->getEventManager()->pushEvent(quit);
++	}
+ }
+ 
+ bool EventRecorder::notifyEvent(const Common::Event &ev) {
+@@ -744,7 +778,9 @@ bool EventRecorder::notifyEvent(const Common::Event &ev) {
+ void EventRecorder::setGameMd5(const ADGameDescription *gameDesc) {
+ 	for (const ADGameFileDescription *fileDesc = gameDesc->filesDescriptions; fileDesc->fileName; fileDesc++) {
+ 		if (fileDesc->md5 != nullptr) {
+-			_recordFile->getHeader().hashRecords[fileDesc->fileName] = fileDesc->md5;
++			const char *hash;
++			Common::String key = getRecordedHashKey(*fileDesc, hash);
++			_recordFile->getHeader().hashRecords[key] = hash;
+ 		}
+ 	}
+ }
+@@ -797,7 +833,25 @@ void EventRecorder::processScreenshotCommand(const Common::String &name) {
+ 	debugC(1, kDebugLevelEventRec, "playback:action=\"Save screenshot\" filename=%s result=%s", name.c_str(), result ? "success" : "fail");
+ }
+ 
+-bool EventRecorder::saveNamedScreenshot(const Common::String &name) {
++void EventRecorder::processOverlayScreenshotCommand(const Common::String &name) {
++	if (!_initialized) {
++		warning("Overlay screenshot '%s' requested before the playback started, skipping", name.c_str());
++		return;
++	}
++	bool result = saveNamedScreenshot(name, true);
++	debugC(1, kDebugLevelEventRec, "playback:action=\"Save overlay screenshot\" filename=%s result=%s", name.c_str(), result ? "success" : "fail");
++}
++
++void EventRecorder::processModalCommand(const Common::String &state) {
++	if (state != "on" && state != "off") {
++		warning("Unknown modal command '%s' (on or off)", state.c_str());
++		return;
++	}
++	setRecordModalDialog(state == "on");
++	debugC(1, kDebugLevelEventRec, "playback:action=\"Modal dialogs\" state=%s", state.c_str());
++}
++
++bool EventRecorder::saveNamedScreenshot(const Common::String &name, bool overlay) {
+ 	if (name.empty() || name.contains('/') || name.contains('\\')) {
+ 		warning("Invalid screenshot name '%s'", name.c_str());
+ 		return false;
+@@ -818,6 +872,20 @@ bool EventRecorder::saveNamedScreenshot(const Common::String &name) {
+ 		return false;
+ 	}
+ 
++	if (overlay) {
++		Graphics::Surface surface;
++		surface.create(g_system->getOverlayWidth(), g_system->getOverlayHeight(), g_system->getOverlayFormat());
++		g_system->grabOverlay(surface);
++		byte noPalette[256 * 3] = {};
++#ifdef USE_PNG
++		bool done = Image::writePNG(out, surface, noPalette);
++#else
++		bool done = Image::writeBMP(out, surface, noPalette);
++#endif
++		surface.free();
++		return done;
++	}
++
+ 	Graphics::Surface *screen = g_system->lockScreen();
+ 	if (!screen) {
+ 		return false;
+@@ -839,9 +907,15 @@ bool EventRecorder::saveNamedScreenshot(const Common::String &name) {
+ Common::SeekableReadStream *EventRecorder::processSaveStream(const Common::String &fileName) {
+ 	Common::InSaveFile *saveFile;
+ 	switch (_recordMode) {
+-	case kRecorderPlayback:
+-		debugC(1, kDebugLevelEventRec, "playback:action=\"Process save file\" filename=%s len=%d", fileName.c_str(), _playbackFile->getHeader().saveFiles[fileName].size);
+-		return new Common::MemoryReadStream(_playbackFile->getHeader().saveFiles[fileName].buffer, _playbackFile->getHeader().saveFiles[fileName].size);
++	case kRecorderPlayback: {
++		const auto &saveFiles = _playbackFile->getHeader().saveFiles;
++		auto savedFile = saveFiles.find(fileName);
++		if (savedFile == saveFiles.end())
++			return nullptr;
++		const auto &save = savedFile->_value;
++		debugC(1, kDebugLevelEventRec, "playback:action=\"Process save file\" filename=%s len=%d", fileName.c_str(), save.size);
++		return new Common::MemoryReadStream(save.buffer, save.size);
++	}
+ 	case kRecorderRecord:
+ 		saveFile = _realSaveManager->openForLoading(fileName);
+ 		if (saveFile != nullptr) {
+@@ -908,7 +982,7 @@ Common::StringArray EventRecorder::listSaveFiles(const Common::String &pattern)
+ 	if ((_recordMode == kRecorderPlayback) || (_recordMode == kRecorderUpdate)) {
+ 		Common::StringArray result;
+ 		for (Common::HashMap<Common::String, Common::PlaybackFile::SaveFileBuffer>::iterator  i = _playbackFile->getHeader().saveFiles.begin(); i != _playbackFile->getHeader().saveFiles.end(); ++i) {
+-			if (i->_key.matchString(pattern, false, "/")) {
++			if (i->_key.matchString(pattern, true)) {
+ 				result.push_back(i->_key);
+ 			}
+ 		}
+diff --git a/gui/EventRecorder.h b/gui/EventRecorder.h
+index 4dbb9e476f919a89916e5242f13e6d43c9fd99b5..e472b3c61b06c0c6e9890f8330618ca326e7be23 100644
+--- a/gui/EventRecorder.h
++++ b/gui/EventRecorder.h
+@@ -188,6 +188,9 @@ public:
+ 	/** Retrieve game screenshot and compute its checksum for comparison */
+ 	bool grabScreenAndComputeMD5(Graphics::Surface &screen, uint8 md5[16]);
+ 	void processScreenshotCommand(const Common::String &name);
++	void processOverlayScreenshotCommand(const Common::String &name);
++	/** Playback command "on"/"off": the recorder stays active inside modal dialogs (GUI::Dialog::runModal) while it is on */
++	void processModalCommand(const Common::String &state);
+ 
+ 	void updateSubsystems();
+ 	bool switchMode();
+@@ -237,7 +240,7 @@ private:
+ 	void togglePause();
+ 
+ 	void takeScreenshot();
+-	bool saveNamedScreenshot(const Common::String &name);
++	bool saveNamedScreenshot(const Common::String &name, bool overlay = false);
+ 
+ 	bool openRecordFile(const Common::String &fileName);
+ 
+@@ -253,6 +256,7 @@ private:
+ 	volatile uint32 _lastMillis;
+ 	uint32 _lastScreenshotTime;
+ 	uint32 _screenshotPeriod;
++	uint32 _recordDuration;
+ 	Common::PlaybackFile *_playbackFile;
+ 	Common::PlaybackFile *_recordFile;
+ 

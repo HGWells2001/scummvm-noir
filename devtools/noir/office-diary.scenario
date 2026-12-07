@@ -1,0 +1,12 @@
+196000 modal on
+198500 click 470 325
+200500 click 82 451
+202700 click 10 300
+204800 click 295 288
+207200 shot diary-before-opening
+208000 click 284 349
+211000 shot diary-cover
+213000 click 330 240
+217000 shot diary-open
+219000 click 520 340
+223000 shot diary-turn
