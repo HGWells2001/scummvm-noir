@@ -1,0 +1,27 @@
+# Embed the WM110.DIR entrance save after traveling from Santa Anita.
+193000 click 470 325
+194000 shot winthrop-study-before-load
+194500 modal on
+195000 key f7
+196000 shotov winthrop-study-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot winthrop-study-after-load
+201000 click 630 300
+205000 click 338 278
+209000 click 378 262
+213000 click 305 289
+217000 click 305 289
+221000 click 320 20
+225000 shot winthrop-study-tower
+288000 shot winthrop-study-tower-after-wait
+290000 click 320 455
+294000 click 213 339
+298000 click 252 321
+302000 click 630 300
+306000 click 262 231
+310000 click 262 231
+319000 shot winthrop-study-inside
+322000 key f8
+324000 click 218 403
+328000 shot winthrop-study-saved

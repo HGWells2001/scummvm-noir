@@ -1,0 +1,24 @@
+# Embed the WM116117.DIR hall save from winthrop-to-hall.scenario.
+193000 click 470 325
+194000 shot winthrop-contract-before-load
+194500 modal on
+195000 key f7
+196000 shotov winthrop-contract-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot winthrop-contract-after-load
+201000 click 10 300
+205000 click 10 300
+209000 click 290 211
+213000 click 325 189
+217000 click 298 258
+221000 click 320 460
+225000 click 560 162
+229000 click 220 193
+233000 click 241 241
+237000 click 318 238
+241000 click 331 252
+248000 shot winthrop-contract-read
+252000 key f8
+254000 click 218 403
+258000 shot winthrop-contract-saved

@@ -185,6 +185,12 @@ Con quel salvataggio, `pegasus-syringe.scenario` apre il lucchetto e la porta de
 
 Incorporare il salvataggio della siringa in `pegasus-to-winthrop.scenario`. Il percorso esamina i documenti del box e, in modalità facile, sceglie la villa dalla schermata dell’indizio. Attendere `ST102103.DIR`, `MOVIES.DIR` e `WM110.DIR`. F8 salva al frame 5 della villa (ID 160) con dieci voci del diario.
 
+### Ingresso nella villa Winthrop e contratto
+
+Usare il salvataggio ottenuto con `pegasus-to-winthrop.scenario` in `winthrop-enter-window.scenario`. Il percorso apre il cancello, attende che la torre si spenga e apre la finestra. Attendere `WM110.DIR` e `WM113.DIR`. F8 salva nel salotto al frame 12 di `WM113.DIR` (ID 161).
+
+Incorporare questo salvataggio in `winthrop-to-hall.scenario` per raggiungere il corridoio. F8 salva al frame 29 di `WM116117.DIR` (ID 162). Usare il file con `winthrop-contract.scenario`. Il replay accende la luce dello studio, apre il cassetto e raggiunge il contratto. Lo script 130 imposta `gGotContract=1`. F8 salva al frame 223 di `WM116117.DIR` con i dieci indizi precedenti.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
