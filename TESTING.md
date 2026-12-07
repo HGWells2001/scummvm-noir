@@ -251,6 +251,10 @@ Incorporare il salvataggio del diario in `joan-to-bath.scenario`. Il replay attr
 
 Con quel salvataggio, `office-map-bradbury.scenario` usa la mappa e salva al frame 27 di `BB501502.DIR` (ID 40). `bradbury-entrance.scenario` entra nel palazzo e salva alla base delle scale, al frame 19 di `BB502B.DIR` (ID 41).
 
+Usare il salvataggio alla base delle scale con `bradbury-fifth-floor.scenario`. F8 salva al frame 9 di `BB505A.DIR` (ID 43). Con quel file, `bradbury-west-hall.scenario` salva al frame 181 di `BB504505.DIR` (ID 42).
+
+`bradbury-lock-monday.scenario` usa il salvataggio del corridoio e una registrazione di base con data di lunedì. Il gioco legge il giorno della settimana dalla data registrata. Il replay attiva la combinazione del lunedì, apre lo studio e salva al frame 5 di `WO510A.DIR` (ID 45) con la voce 30 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

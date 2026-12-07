@@ -22,7 +22,7 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere dal frame 19 di `BB502B.DIR`, ottenuto con `devtools/noir/bradbury-entrance.scenario`. Il percorso ha riprodotto il filmato di Watkins, è tornato in ufficio e ha raggiunto le scale del Bradbury. Il salvataggio contiene i tre esiti e ventiquattro voci del diario. Proseguire con il quinto piano e i casi Watkins, Agnes e Alicia. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere dal frame 5 di `WO510A.DIR`, ottenuto con `devtools/noir/bradbury-lock-monday.scenario`. Il percorso ha salito le scale, usato il codice del lunedì registrato nel replay e aperto lo studio del Bradbury. Il salvataggio contiene i tre esiti e venticinque voci del diario. Proseguire con lo studio e i casi Watkins, Agnes e Alicia. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 
