@@ -1,0 +1,13 @@
+# Embed both native named saves before playback.
+193000 click 470 325
+194500 modal on
+195000 key f7
+196000 shotov noir-load-two-slots-list
+196500 click 143 128
+197000 click 218 403
+200000 shot noir-load-two-slots-finale
+203000 key f7
+206000 shotov noir-load-two-slots-list-again
+207000 click 143 141
+209000 click 218 403
+214000 shot noir-load-two-slots-office

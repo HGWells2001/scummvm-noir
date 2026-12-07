@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)][string]$Scenario,
     [Parameter(Mandatory)][string]$ScratchDirectory,
     [string]$RecorderTool = (Join-Path $PSScriptRoot '../event_recorder_tool.py'),
-    [string]$EmbedSave,
+    [string[]]$EmbedSave = @(),
     [string]$ExtraPath,
     [string[]]$ExpectedMovie = @(),
     [string[]]$ExpectedScreenshot = @(),
@@ -29,8 +29,8 @@ $stderr = Join-Path $run 'stderr.log'
 Copy-Item -LiteralPath $template -Destination $config
 
 $spliceArgs = @($tool, 'splice', $baselinePath, $scenarioPath, (Join-Path $run $record), '--tail', '6000')
-if ($EmbedSave) {
-    $spliceArgs += @('--embed-save', (Get-Item -LiteralPath $EmbedSave).FullName)
+foreach ($save in $EmbedSave) {
+    $spliceArgs += @('--embed-save', (Get-Item -LiteralPath $save).FullName)
 }
 if ($ExtendIdle) {
     $spliceArgs += '--extend-idle'

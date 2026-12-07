@@ -1,0 +1,11 @@
+# Embed the end-screen save produced after the positive epilogue.
+193000 click 470 325
+194000 shot noir-restart-before-load
+194500 modal on
+195000 key f7
+196000 shotov noir-restart-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot noir-restart-after-load
+201000 click 275 438
+209000 shot noir-restart-office

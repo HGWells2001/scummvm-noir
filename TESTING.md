@@ -368,6 +368,12 @@ Usare il giornale del percorso positivo con `noir-finale.scenario`. Il replay ch
 - `pegasus-guard-outcome.scenario` usa il salvataggio di `pollock-vial-and-call-wait.scenario`. Dopo la chiamata il percorso va verso la porta secondaria senza l’arma e riproduce il filmato 321. F8 salva al frame 71 di `JO001002.DIR` con `gWinthropWin=0`, `gChineseWin=1` e `gLatestHeadline=8`. Gli indizi del percorso andato a vuoto sono rimossi secondo le regole originali.
 - `mannie-gutter.scenario` parte dal salvataggio di `mannie-map-room-clues.scenario`. Il replay usa il comando della stanza segreta, riproduce il filmato 306 e salva al frame 71 di `JO001002.DIR` con trenta voci del diario.
 
+### Riavvio e due slot
+
+Con il salvataggio dei crediti, `noir-restart.scenario` seleziona «Sì». Il gioco ritorna al frame 148 di `JO001.DIR` e avvia una nuova partita.
+
+Due prove separate hanno scritto da F8 il salvataggio finale come `casea.txt` e quello della nuova partita come `caseb.txt`. Il replay `noir-load-two-slots.scenario` usa entrambi con `-EmbedSave PATH_A,PATH_B`. F7 mostra i due slot, carica prima il finale e poi l’ufficio. I due PNG coincidono con le immagini di riferimento. Le intestazioni dei due file sono rispettivamente `NOIRSAVED 446 21 51` e `NOIRSAVED 148 20 0`.
+
 ### Dati dei CD in cartelle separate
 
 Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.
