@@ -1,0 +1,26 @@
+# Use the Tucker Agency entrance save with splice --embed-save and --extend-idle.
+193000 click 470 325
+194000 shot tucker-before-load
+194500 modal on
+195000 key f7
+196000 shotov tucker-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot tucker-after-load
+201000 click 630 300
+205000 click 630 300
+208000 shot return-office-door
+210000 click 189 415
+213000 shot return-door-open
+215000 click 303 200
+221000 click 10 300
+224000 shot wall-map-from-office
+226000 click 420 252
+230000 shot approach-briefcase
+232000 click 330 130
+235000 shot office-map
+237000 click 435 245
+240000 shot office-map-sector
+242000 click 374 201
+249000 shot chinatown-travel
+268000 shot chinatown-arrival

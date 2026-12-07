@@ -99,6 +99,14 @@ Con il salvataggio del vano scala e la baseline da 200 secondi, `devtools/noir/b
 
 Aggiungere `265000 key f8` e `267000 click 218 403` per salvare davanti alla porta. Usare il file da 329 byte nel replay `office-load.scenario` con `--embed-save`, da una nuova cartella di prova. F7 ha caricato `MB201202.DIR` al frame 79 con l'insegna di chiusura. I PNG del salvataggio e del caricamento coincidono su 639 colonne su 640. Nella colonna sinistra differiscono 363 pixel.
 
+### Dalla mappa a Chinatown
+
+Con la baseline da 200 secondi e il salvataggio all'ingresso della Tucker Detective Agency, `devtools/noir/office-map-chinatown.scenario` ripercorre la porta di Slayton fino alla mappa a parete. Usare `splice --tail 6000 --extend-idle --embed-save PATH`. La scelta di Chinatown apre `MOVIES.DIR` per il viaggio, quindi `CT601.DIR`. La cattura a 268 secondi mostra la scena d'arrivo. Aggiungere `272000 key f8` e `274000 click 218 403` per riprodurre il salvataggio di 328 byte in quella scena. F7, provato con quel file su un replay separato, ha ripristinato il fotogramma salvato. Entrambe le catture a 640×480 hanno SHA-256 `9e530f3a7064640bae57538b42fa3e71c9046faae41853ffe61f5b9de99771dc`.
+
+### Passaggio sotterraneo a Chinatown
+
+Con la stessa baseline e il salvataggio d'arrivo a Chinatown, `devtools/noir/chinatown-passage.scenario` attraversa i vicoli, apre la botola e scende nel passaggio. Usare `splice --tail 6000 --extend-idle --embed-save PATH`. Director passa da `CT601.DIR` a `CT605.DIR`. La cattura `chinatown-below` mostra il passaggio sotterraneo a 254 secondi di gioco.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

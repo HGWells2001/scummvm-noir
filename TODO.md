@@ -1,6 +1,6 @@
 # Attività aperte
 
-1. Proseguire da `JO010.DIR` verso la mappa e un luogo d'indagine. Le prove in background coprono la strada raggiunta dall'ufficio attraverso la reception e le scale, il diario e il ripristino di più scene.
+1. Proseguire da `CT605.DIR` verso il laboratorio e l'indirizzo del magazzino nel caso di Charlie. Il viaggio dalla mappa a Chinatown è verificato. Le prove in background coprono la strada raggiunta dall'ufficio attraverso la reception e le scale, il diario e il ripristino di più scene.
 2. Registrare il primo avvio, confrontare con il proiettore originale e verificare quali risorse provengono dai diversi CD. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
 3. Verificare resa grafica, audio, video, cursori, animazioni, hotspot e transizioni in tutte le aree. Coprire condizioni positive e negative di navigazione.
 4. Verificare la progressione Lingo, gli enigmi, il diario, le eventuali operazioni d'inventario, gli eventi opzionali, i dialoghi e tutti i finali presenti nei dati.
