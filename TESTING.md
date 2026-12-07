@@ -261,6 +261,12 @@ Usare il salvataggio del corridoio con `bradbury-to-roof.scenario`. Il percorso 
 
 Incorporare il salvataggio del tetto in `bradbury-roof-to-office.scenario`. Il replay scende, attraversa i piani e torna in taxi. F8 salva al frame 148 di `JO001.DIR` con `gRoofReturn=1` e ventisei voci del diario.
 
+### Prima visita ad Agnes
+
+Usare il salvataggio di `bradbury-roof-to-office.scenario` con `office-map-agnes.scenario`. F8 salva al frame 26 di `AS301.DIR` (ID 30) con `gRoofReturn=1`. Lo scenario `agnes-first-entry.scenario` apre il cancello, raggiunge la porta e lascia terminare il filmato di accoglienza. F8 salva al frame 31 di `AS302304.DIR` (ID 31).
+
+Incorporare questo salvataggio in `agnes-niles-photo.scenario`. Il replay lascia terminare i due filmati della visita e prende il ritratto di Niles tra i due filmati. F8 salva al frame 147 di `AS301.DIR` con `gGotNilesPhoto=1`, `gRoofReturn=1` e la voce 77 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
