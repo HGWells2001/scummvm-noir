@@ -225,6 +225,12 @@ Usare il salvataggio dell’appartamento con max-first-clues.scenario. Il replay
 
 Incorporare questo salvataggio in `max-call.scenario`. Il replay riaggancia la cornetta e attende la telefonata. F8 salva al frame 106 di `MA226228.DIR` con `gMaxPhoneReady=1`, `gMaxIncomingCall=1` e `gSawWatkinsNote=1`. Con quel salvataggio, `max-adjoining-room.scenario` attraversa la porta e salva nel corridoio al frame 36 di `MA227228.DIR` (ID 92).
 
+### Union Station
+
+Dopo la telefonata, usare il salvataggio del corridoio con `max-ticket-to-station.scenario`. Il percorso esamina il cestino e, a difficoltà facile, riproduce il viaggio verso `US230232.DIR`. F8 salva al frame 78 (ID 140) con `gBasketSearch=1` e la chiave del deposito.
+
+Lo scenario `station-to-locker-hall.scenario` attraversa il primo atrio e salva al frame 19 di `US235237.DIR` (ID 141). Usare il file con `station-locker.scenario` per aprire con la chiave l’armadietto 135 e leggere il foglio. F8 salva al frame 25 di `US235237.DIR`, con `gBaggageLockerView=1` e la voce 24 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

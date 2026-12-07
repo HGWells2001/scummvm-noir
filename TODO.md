@@ -1,6 +1,6 @@
 # Attività aperte
 
-1. Riprendere nell’appartamento di Max al frame 36 di MA227228.DIR. Charlie e Pegasus sono conclusi e il salvataggio contiene entrambe le chiavi. Verificare il cestino a casa di Max, gli altri casi e i finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
+1. Riprendere a Union Station al frame 25 di US235237.DIR. Charlie e Pegasus sono conclusi e il salvataggio contiene entrambe le chiavi. Verificare il binario e la conclusione del caso di Max, gli altri casi e i finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
 2. Registrare il primo avvio, confrontare con il proiettore originale e verificare quali risorse provengono dai diversi CD. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
 3. Verificare resa grafica, audio, video, cursori, animazioni, hotspot e transizioni in tutte le aree. Coprire condizioni positive e negative di navigazione.
 4. Verificare la progressione Lingo, gli enigmi, il diario, le eventuali operazioni d'inventario, gli eventi opzionali, i dialoghi e tutti i finali presenti nei dati.

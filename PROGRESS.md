@@ -22,7 +22,7 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere dal frame 36 di `MA227228.DIR`, ottenuto con `devtools/noir/max-adjoining-room.scenario` dopo `max-call.scenario`. Il salvataggio contiene i due esiti, entrambe le chiavi, la conferma della telefonata a casa di Max e diciannove voci del diario. Proseguire con il cestino nel bagno. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). Gli altri casi, la partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere dal frame 25 di `US235237.DIR`, ottenuto con `devtools/noir/station-locker.scenario`. Il percorso dal bagno di Max ha attivato il viaggio a Union Station. Il replay ha aperto l’armadietto 135 con la chiave e ha letto il foglio. Il salvataggio contiene i due esiti, entrambe le chiavi e venti voci del diario. Proseguire verso il binario. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). Gli altri casi, la partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 

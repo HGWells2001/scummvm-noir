@@ -1,0 +1,21 @@
+# Embed the native save at the Union Station entrance.
+193000 click 470 325
+194000 shot station-hall-before-load
+194500 modal on
+195000 key f7
+196000 shotov station-hall-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot station-hall-after-load
+201000 click 320 370
+205000 click 320 370
+209000 click 339 309
+213000 click 333 270
+217000 click 105 359
+221000 click 543 336
+225000 click 144 366
+229000 click 367 288
+235000 shot station-hall-arrival
+238000 key f8
+240000 click 218 403
+244000 shot station-hall-saved
