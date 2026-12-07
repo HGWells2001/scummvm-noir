@@ -1,6 +1,6 @@
 # Attività aperte
 
-1. Riprendere nello studio del Bradbury, al frame 5 di `WO510A.DIR`, con i casi Charlie, Pegasus e Max conclusi e il colloquio di Watkins registrato. Verificare Watkins, Agnes, Alicia e i finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
+1. Riprendere sul tetto del Bradbury al frame 119 di `BB506507.DIR`, con i casi Charlie, Pegasus e Max conclusi e il lucernario esaminato. Verificare Watkins, Agnes, Alicia e i finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
 2. Registrare il primo avvio, confrontare con il proiettore originale e verificare quali risorse provengono dai diversi CD. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
 3. Verificare resa grafica, audio, video, cursori, animazioni, hotspot e transizioni in tutte le aree. Coprire condizioni positive e negative di navigazione.
 4. Verificare la progressione Lingo, gli enigmi, il diario, le eventuali operazioni d'inventario, gli eventi opzionali, i dialoghi e tutti i finali presenti nei dati.

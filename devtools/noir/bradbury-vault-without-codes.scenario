@@ -1,0 +1,31 @@
+# Embed the native save after turning the office light on.
+193000 click 470 325
+194000 shot bradbury-vault-before-load
+194500 modal on
+195000 key f7
+196000 shotov bradbury-vault-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot bradbury-vault-after-load
+201000 click 80 400
+205000 click 10 300
+209000 click 10 300
+213000 click 10 300
+217000 click 376 256
+221000 click 238 391
+223000 click 342 302
+225000 shot bradbury-vault-dials
+227000 click 225 173
+231000 click 225 287
+235000 click 225 399
+239000 click 394 257
+243000 shot bradbury-vault-denied
+245000 click 10 300
+249000 click 10 300
+253000 click 244 225
+257000 click 320 240
+261000 click 320 240
+267000 shot bradbury-vault-outside
+270000 key f8
+272000 click 218 403
+276000 shot bradbury-vault-saved

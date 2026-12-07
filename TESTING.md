@@ -255,6 +255,10 @@ Usare il salvataggio alla base delle scale con `bradbury-fifth-floor.scenario`. 
 
 `bradbury-lock-monday.scenario` usa il salvataggio del corridoio e una registrazione di base con data di lunedì. Il gioco legge il giorno della settimana dalla data registrata. Il replay attiva la combinazione del lunedì, apre lo studio e salva al frame 5 di `WO510A.DIR` (ID 45) con la voce 30 del diario.
 
+Usare il salvataggio all’ingresso dello studio con `bradbury-office-light.scenario`. F8 salva al frame 35 di `WO510B.DIR` (ID 46) con `gWatkinsLightsOn=1`. Il replay `bradbury-vault-without-codes.scenario` apre lo sportello, aziona le tre manopole e prova la ruota. La cassaforte resta chiusa con `gGotBookCodes=0`. F8 salva nel corridoio al frame 9 di `BB504505.DIR`.
+
+Usare il salvataggio del corridoio con `bradbury-to-roof.scenario`. Il percorso apre le scale superiori e F8 salva al frame 4 di `BB506507.DIR` (ID 44). `bradbury-skylight.scenario` esamina il lucernario e salva al frame 119 con `gRoofReturn=1` e la voce 43 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
