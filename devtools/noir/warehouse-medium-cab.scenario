@@ -1,0 +1,12 @@
+# Embed the native medium-difficulty save standing at the hired taxi.
+193000 click 470 325
+194500 modal on
+195000 key f7
+196500 click 175 125
+197000 click 218 403
+199000 shot medium-warehouse-taxi-front
+201000 click 150 280
+210000 shot medium-warehouse-office-return
+213000 key f8
+215000 click 218 403
+219000 shot medium-warehouse-office-saved

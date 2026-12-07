@@ -175,6 +175,14 @@ Per raggiungere la stiva illuminata, usare il salvataggio di `flashlight-to-chin
 - `cargo-lower-hold.scenario` sfrutta l’indizio per aprire il passaggio. Attendere `CS633.DIR` e `CS635.DIR`. F8 salva al frame 9 di `CS635.DIR` (ID 54).
 - `charlie-outcome.scenario` aziona il comando della scena. Lo script 60 avvia il filmato di conclusione. La sequenza passa da `CS635.DIR` a `MOVIES.DIR` e quindi torna in `JO001002.DIR`. La cattura `charlie-outcome-return.png` mostra il giornale con il titolo e il sottotitolo in italiano. F8 salva al frame 47, con `gChineseWin=1`, cinque indizi precedenti e la voce 10 del diario. Il replay usa salvataggi prodotti dal gioco lungo l’intero percorso.
 
+### Caso Charlie a difficoltà media
+
+Partire dal salvataggio di `charlie-medium-map.scenario`, prodotto senza cambiare la difficoltà iniziale. Eseguire `warehouse-medium-brake.scenario`, `warehouse-medium-window.scenario`, `warehouse-geiger.scenario` e `warehouse-medium-slip.scenario` concatenando i salvataggi nativi. La polizza viene esaminata e richiusa. Il salvataggio registra il Geiger acceso, la torcia e l’indizio della polizza.
+
+Il collegamento diretto dalla polizza al porto è disponibile a difficoltà facile. In media, `warehouse-medium-taxi.scenario` esce dalla finestra, chiama il taxi dalla cabina e salva davanti all’auto. `warehouse-medium-cab.scenario` torna all’ufficio. `warehouse-medium-map-harbor.scenario` apre la cartella di Charlie e seleziona i cantieri navali sulla mappa. Il salvataggio all’arrivo è `NOIRSAVED 5 50 4`.
+
+Proseguire con `harbor-to-cargo`, `cargo-to-hold`, `hold-to-interior`, `cargo-clue`, `cargo-lower-hold` e `charlie-outcome`. Il salvataggio di conclusione è `NOIRSAVED 47 21 6`. Registra `gChineseWin=1` e `gGamePlay=2`. Tutti i salvataggi intermedi sono stati prodotti da F8 e conservano la difficoltà media.
+
 ### Radio e viaggio alle scuderie di Santa Anita
 
 Incorporare il salvataggio di `charlie-outcome.scenario` in `charlie-to-office-radio.scenario`. Il percorso chiude il giornale, raggiunge la radio e fa partire il bollettino su Agnes con lo script 91. F8 salva al frame 164 di `JO001002.DIR` con `gHeardRadio=1` e `gChineseWin=1`.

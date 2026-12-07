@@ -1,0 +1,24 @@
+# Embed the native medium-difficulty warehouse arrival save.
+193000 click 470 325
+194000 shot charlie-warehouse-before-load
+194500 modal on
+195000 key f7
+196000 shotov charlie-warehouse-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot charlie-warehouse-after-load
+249000 click 120 270
+252000 shot truck-side
+254000 click 122 240
+257000 shot truck-driver-door
+259000 click 342 245
+262000 shot truck-door-closeup
+264000 click 344 260
+267000 shot truck-door-open
+269000 click 280 220
+272000 shot truck-cab
+274000 click 328 246
+284000 shot truck-after-brake
+286000 key f8
+288000 click 218 403
+291000 shot truck-state-saved

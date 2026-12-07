@@ -1,0 +1,21 @@
+# Embed the medium-difficulty save after collecting the Geiger counter.
+193000 click 470 325
+194000 shot shipping-before-load
+194500 modal on
+195000 key f7
+196000 shotov shipping-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot shipping-after-load
+201000 click 112 150
+204000 shot warehouse-crate-base
+206000 click 285 270
+209000 shot warehouse-slip-nearby
+211000 click 250 250
+214000 shot warehouse-slip
+229000 click 112 150
+231000 shot medium-slip-exit
+234000 key f8
+236000 shotov medium-slip-save-form
+238000 click 218 403
+241000 shot warehouse-slip-saved

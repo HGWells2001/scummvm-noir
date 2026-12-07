@@ -1,0 +1,20 @@
+# Embed the medium-difficulty save after releasing the truck brake.
+193000 click 470 325
+194000 shot truck-window-before-load
+194500 modal on
+195000 key f7
+196000 shotov truck-window-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot truck-window-after-load
+201000 click 630 300
+204000 shot truck-repositioned
+206000 click 580 365
+210000 shot truck-bed
+212000 click 520 240
+216000 shot warehouse-window
+218000 click 330 210
+223000 shot warehouse-window-entry
+225000 key f8
+227000 click 218 403
+231000 shot warehouse-window-saved
