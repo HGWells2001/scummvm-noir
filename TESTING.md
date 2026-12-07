@@ -149,6 +149,12 @@ Usare quel salvataggio con `devtools/noir/warehouse-to-harbor.scenario`. Il repl
 
 Incorporare il salvataggio del porto in `devtools/noir/harbor-to-cargo.scenario`. Attendere, nell'ordine, `CS630.DIR` e `CS631.DIR`, e le catture `cargo-after-load.png` e `cargo-entry.png`. La cattura `cargo-after-load.png` coincide byte per byte con `harbor-saved.png`. Il percorso prosegue sulla nave e F8 salva al frame 4 del filmato `CS631.DIR` (ID 51), con le tre voci del diario e gli oggetti precedenti. È stato ripetuto anche il ripristino del camion prima dell'accesso alla finestra.
 
+### Torcia nell’ufficio
+
+Con la baseline da 200 secondi, `devtools/noir/office-flashlight-drawer.scenario` apre il cassetto e salva al frame 309 di `JO001002.DIR`. Incorporare quel file in `devtools/noir/office-flashlight-pickup.scenario`. Dopo F7 il clic sulla torcia attiva lo script 187. Il salvataggio successivo è al frame 301, con `gGotFlash=1` e la voce 72 nel diario. Il tentativo di ritiro durante la prima visita al cassetto non ha eseguito lo script 187. Il replay verificato lo esegue dopo il caricamento.
+
+Con il salvataggio della torcia, `devtools/noir/flashlight-to-intercom.scenario` torna all’interfono e riceve il messaggio. F8 salva al frame 103 di `JO001002.DIR`, con la torcia e la voce del diario ancora presenti.
+
 ### Accesso alla stiva
 
 Incorporare il salvataggio di `harbor-to-cargo.scenario` in `devtools/noir/cargo-to-hold.scenario`. Attendere `CS631.DIR` e `CS634.DIR` e le catture `hold-after-load.png`, `hold-entry.png` e `hold-saved.png`. La scena ripristinata coincide con `cargo-saved.png`. F8 salva al frame 9 di `CS634.DIR` (ID 53).

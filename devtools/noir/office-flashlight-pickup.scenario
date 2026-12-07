@@ -1,0 +1,18 @@
+# Embed the frame 309 save from office-flashlight-drawer.scenario.
+193000 click 470 325
+194000 shot flash-drawer-before-load
+194500 modal on
+195000 key f7
+196000 shotov flash-drawer-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot flash-drawer-after-load
+201000 move 375 280
+202000 click 375 280
+204000 shot flash-drawer-mouse
+206000 key f11
+208000 key return
+211000 shot flash-drawer-keyboard
+213000 key f8
+215000 click 218 403
+217000 shot flash-drawer-save
