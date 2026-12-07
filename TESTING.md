@@ -337,6 +337,12 @@ Con il salvataggio all’arrivo, `alicia-outcome.scenario` usa l’ascensore e a
 
 Usare il salvataggio al giornale di Alicia con `agnes-second-call.scenario`. Il replay esce dalla porta dell’ufficio e rientra dal pianerottolo per attivare la telefonata del sindaco. Ripete il percorso per ricevere la chiamata di Agnes. F8 salva al frame 93 di `JO001002.DIR` con `gMayorCall=0`, `gAgnesCall=1`, il ritratto di Niles e cinque esiti.
 
+### Ritorno alla villa di Agnes
+
+Usare il salvataggio della telefonata con `agnes-bedroom-return.scenario`. Il replay usa la mappa, torna al portone della villa e riproduce il filmato 231. F8 salva nella camera al frame 79 di `AS302304.DIR` (ID 31).
+
+Usare quel salvataggio con `agnes-ransom-note.scenario`. Il replay esamina la scena della camera e attende il filmato 234. Apre il foglio e lascia terminare il filmato 235. F8 salva all’esterno al frame 147 di `AS301.DIR` (ID 30) con `gGotRansomNote=1` e la voce 79 del diario.
+
 ### Dati dei CD in cartelle separate
 
 Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.
