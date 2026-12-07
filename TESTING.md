@@ -197,7 +197,11 @@ Incorporare il salvataggio del contratto in `winthrop-contract-to-maid.scenario`
 
 Usare `winthrop-taxi.scenario` con il salvataggio ottenuto dopo il colloquio alla villa. Attendere `WM116117.DIR`, `WM113.DIR`, `WM110.DIR` e `JO001.DIR`. Il percorso esce dalla finestra e torna in taxi. F8 salva al frame 148 in `JO001.DIR` con dodici voci del diario.
 
-Incorporare questo salvataggio in `office-map-manorwood.scenario`. Attendere `JO001.DIR`, `JO001003.DIR`, `MOVIES.DIR` e `MA221.DIR`. F8 salva all’arrivo a Manorwood, al frame 116 (ID 90). Il contratto e il colloquio del personale restano registrati.
+Incorporare questo salvataggio in `office-map-manorwood.scenario`. Attendere `JO001.DIR`, `JO001003.DIR`, `MOVIES.DIR` e `SH120.DIR`. F8 salva all’arrivo a Manorwood, al frame 5 (ID 120). Il contratto e il colloquio del personale restano registrati.
+
+### Casa di Max
+
+Dal salvataggio dopo il taxi, `office-map-max.scenario` usa il riquadro di Max e raggiunge `MA221.DIR` (ID 90). F8 salva al frame 116. Lo scenario `max-apartment.scenario` attraversa le scale di servizio e passa a `MA226228.DIR`. F8 salva al frame 24 (ID 91) con `gVisitMax=1`. I nomi delle destinazioni seguono lo stato di gioco osservato nei filmati originali.
 
 ### Uscita audio dell'introduzione
 
