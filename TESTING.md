@@ -291,6 +291,10 @@ Usare il salvataggio di `office-safe-reel.scenario` con `office-to-mannie.scenar
 
 Incorporare questo salvataggio in `mannie-book-codes.scenario`. Il replay entra nella libreria, lascia terminare il colloquio, esamina entrambi i libri e riproduce il filmato 304. F8 salva al frame 156 di `MB201202.DIR` con `gGotBookCodes=1` e le voci 4 e 5 del diario.
 
+Usare il salvataggio di `mannie-book-codes.scenario` con `mannie-rear-entry.scenario`. Il replay attraversa il retro e salva al frame 9 di `MB202206.DIR` (ID 101) con `gExploreBookStore=1` e la voce 44 del diario.
+
+Con quel salvataggio, `mannie-secret-room.scenario` aziona la leva, sposta lo scaffale e salva al frame 43 di `MB207.DIR` (ID 102) con la voce 27. `mannie-map-room-clues.scenario` esamina tre indizi nella stanza e salva al frame 182 con le voci 34, 32 e 33 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
