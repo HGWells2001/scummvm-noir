@@ -1,0 +1,18 @@
+# Embed the native Watkins entrance save with the letters and Max outcome.
+193000 click 470 325
+194000 shot watkins-confession-before-load
+194500 modal on
+195000 key f7
+196000 shotov watkins-confession-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot watkins-confession-after-load
+201000 click 308 319
+205000 click 308 319
+209000 click 350 220
+240000 shot watkins-confession-film
+279000 shot watkins-confession-film-later
+319000 shot watkins-confession-return
+322000 key f8
+324000 click 218 403
+328000 shot watkins-confession-saved
