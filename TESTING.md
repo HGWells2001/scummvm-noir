@@ -207,6 +207,12 @@ Usare il file con `manorwood-bus.scenario`. Il replay sale sul bus e torna in `J
 
 Incorporare questo salvataggio in `bottle-to-manorwood.scenario`. Il percorso torna alla mappa, riproduce il viaggio, apre l’ingresso e passa da `SH120.DIR` a `SH121122.DIR`. F8 salva al frame 207 di `SH121122.DIR` (ID 121) con la bottiglia e le tredici voci del diario.
 
+### Conclusione del caso Pegasus
+
+Incorporare il salvataggio di `bottle-to-manorwood.scenario` in `pollock-vial-and-call.scenario`. Il percorso apre il cassetto, raccoglie la fiala e risponde al telefono. F8 salva al frame 127 di `SH121122.DIR` con `gGotVial=1`, `gPollockWarning=1` e la voce 51 del diario.
+
+Con quel salvataggio, `pegasus-outcome.scenario` entra nel ripostiglio e attiva lo script 119. Il replay passa da `SH121122.DIR` a `MOVIES.DIR`, lascia terminare il filmato e torna nell’ufficio in `JO001002.DIR`. F8 salva al frame 77 con `gWinthropWin=1`, `gChineseWin=1` e quindici voci del diario, inclusa la 58. Tutti i salvataggi del percorso sono prodotti dal gioco.
+
 ### Casa di Max
 
 Dal salvataggio dopo il taxi, `office-map-max.scenario` usa il riquadro di Max e raggiunge `MA221.DIR` (ID 90). F8 salva al frame 116. Lo scenario `max-apartment.scenario` attraversa le scale di servizio e passa a `MA226228.DIR`. F8 salva al frame 24 (ID 91) con `gVisitMax=1`. I nomi delle destinazioni seguono lo stato di gioco osservato nei filmati originali.
