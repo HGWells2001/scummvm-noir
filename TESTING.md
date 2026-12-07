@@ -380,16 +380,24 @@ Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 c
 
 Con il salvataggio del filmato domestico e `alicia-to-scheherazade.scenario`, la build ha riconosciuto l’edizione italiana, caricato l’ufficio dal CD 1, riprodotto il viaggio e aperto `SC401.DIR` dal CD 2. Con entrambe le configurazioni, il filmato di viaggio comincia a 245000 ms e l’arrivo è a 259788 ms. L’immagine all’arrivo ha SHA-256 `b101c6a0c6fbcd06d471b20d636ed68ff81592ee1d50d63d5dad264e05766e23` in entrambi i replay. Il salvataggio è al frame 11 del filmato 110 con 43 voci del diario. I due percorsi erano accessibili contemporaneamente.
 
+### Confronto con il proiettore originale e salvataggi incrociati
+
+Il proiettore italiano è stato eseguito in una copia isolata di Windows XP a 640 × 480 e 256 colori, avviata senza finestra. Su XP il modulo Smacker a 16 bit richiede il corrispondente modulo a 32 bit. Per la sola prova nella VM è stata usata una DLL RAD compatibile già presente in un’altra installazione locale. Il comportamento di riferimento proviene dall’eseguibile e dai CD italiani. Il salvataggio, le schermate e la DLL restano locali.
+
+- Il proiettore ha scritto un salvataggio nativo di 329 byte dall’ufficio iniziale con F8. ScummVM lo ha caricato con F7, usando il proprio prefisso nel nome del file, e ha ripristinato il frame 148 di JO001.DIR. La schermata ottenuta coincide con l’ufficio di ScummVM. Rispetto alla VM, tutti i 307.200 pixel dell’ufficio corrispondono dopo la rimappatura dei livelli di grigio misurata sulle due catture.
+- Il proiettore ha accettato il salvataggio della porta della libreria scritto da ScummVM. Con i due CD inseriti in due unità, il proiettore ha comunque chiesto il CD 2 nella prima unità. Sostituendo l’immagine del CD 1 con l’immagine del CD 2 in quella stessa unità, il caricamento è proseguito fino alla porta. Dopo la rimappatura misurata nell’ufficio, la colonna sinistra della cattura di ScummVM dopo il caricamento ha uno scarto medio di 0,075 su 255 dalla cattura originale. La cattura di ScummVM al primo ingresso ha uno scarto medio di 15,158 sulla stessa colonna. Il riferimento del primo ingresso nel proiettore e le differenze di intensità nel resto della scena restano da verificare.
+- Il proiettore ha caricato il salvataggio dei crediti scritto da ScummVM e ha mostrato «Vuoi giocare ancora?». Il confronto RGB diretto dei crediti ha uno scarto assoluto medio di 0,223 su 255 per canale. Il pulsante «Sì» è tornato all’ufficio iniziale anche nel proiettore.
+
 ### Decodifica e audio del finale
 
 Una build diagnostica locale ha contato i fotogrammi della riproduzione Smacker e acquisito i campioni prima che il mixer fittizio di Event Recorder li scartasse. Il filmato finale `001-99S.SMK` raggiunge il frame 1532 su 1533, con indice da zero e senza interruzione. FFmpeg conta gli stessi 1533 fotogrammi nel file originale.
 
 Il mixer del recorder ha prodotto PCM stereo a 22050 Hz. Cinque finestre da un secondo della traccia originale, ai secondi 5, 25, 45, 70 e 90, sono state ritrovate nel mixer allo stesso scarto temporale di circa 216,224 secondi dall’inizio del replay. La correlazione normalizzata dopo riduzione a mono e sottocampionamento è 1,0000 a quattro decimali per tutte e cinque le finestre. L’acquisizione copre l’audio del filmato finale. Il confronto con il proiettore originale resta aperto. L’eseguibile diagnostico e il PCM sono rimasti locali.
 
-
 ### Decodifica dei filmati dell’edizione italiana
 
 La build diagnostica ha aperto i 61 file Smacker originali dell’installazione italiana e ha decodificato 35.072 fotogrammi. Il conteggio coincide con quello dichiarato dall’intestazione di ogni file. La prova verifica il decoder sull’intero insieme dei filmati installati. La riproduzione nel contesto delle sequenze di gioco è verificata dai replay descritti sopra.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

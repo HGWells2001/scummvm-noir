@@ -1,7 +1,7 @@
 # Attività aperte
 
 1. Il percorso a difficoltà facile dalla partita iniziale al finale positivo e ai crediti è verificato. Sono verificati i rami Tong, GuardShoot e Gutter. In modalità media sono verificati il viaggio al magazzino tramite la mappa e l’esito di Watkins. L’esito di Watkins è verificato anche in modalità difficile.
-2. Registrare il primo avvio, confrontare con il proiettore originale e estendere la prova delle cartelle CD separate oltre il viaggio allo Scheherazade e verificare il cambio fisico del disco. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
+2. Estendere il confronto con il proiettore originale a navigazione, riproduzione integrale dei filmati e audio. Sono verificati l’ufficio, il caricamento della libreria con cambio del CD nella stessa unità virtuale, il caricamento dei crediti e il riavvio. Estendere in ScummVM la prova delle cartelle CD separate oltre il viaggio allo Scheherazade e verificare la sostituzione del disco nell’unità. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
 3. Verificare resa grafica, audio, video, cursori, animazioni, hotspot e transizioni in tutte le aree. Coprire condizioni positive e negative di navigazione.
 4. Verificare la progressione Lingo, gli enigmi, il diario, le eventuali operazioni d'inventario, gli eventi opzionali, i dialoghi e tutti i finali presenti nei dati.
 5. Estendere la prova di salvataggio e caricamento agli stati intermedi e al ripristino multimediale. Il rifiuto di un file troncato o con intestazione non valida è verificato.
