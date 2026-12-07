@@ -1,0 +1,38 @@
+# Embed the native Joan arrival save with the mirror clues and apartment key.
+193000 click 470 325
+194000 shot alicia-outcome-before-load
+194500 modal on
+195000 key f7
+196000 shotov alicia-outcome-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot alicia-outcome-after-load
+201000 click 359 284
+205000 click 52 242
+209000 click 10 300
+213000 click 325 299
+217000 click 325 299
+221000 click 333 305
+225000 click 630 300
+229000 click 449 394
+235000 click 320 370
+243000 click 320 370
+252000 shot alicia-outcome-upper-elevator
+255000 click 320 222
+259000 click 320 222
+263000 click 320 210
+267000 click 630 300
+271000 click 224 314
+277000 click 630 300
+281000 click 284 255
+285000 click 250 240
+289000 click 365 240
+293000 click 330 360
+298000 shot alicia-outcome-brooch
+301000 click 320 240
+315000 shot alicia-outcome-film
+336000 shot alicia-outcome-headline
+339000 click 320 300
+345000 key f8
+347000 click 218 403
+351000 shot alicia-outcome-saved

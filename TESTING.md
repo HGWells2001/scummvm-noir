@@ -327,6 +327,12 @@ Usare il salvataggio del barista con `alicia-club-main.scenario`. Il replay legg
 
 Usare il salvataggio del portiere con `alicia-mirror-film.scenario`. Il replay visita la suite, sposta il drappo, passa nella stanza degli specchi e usa i comandi. Attende la fine della sequenza sonora prima di uscire e riproduce il filmato 318. F8 salva al frame 164 di `JO001002.DIR` con `gVisitSuite=1`, `gSawMirrorRoom=1` e le voci 42 e 31 del diario.
 
+### Esito del caso Alicia
+
+Usare il salvataggio della radio con `alicia-map-joan.scenario`. Il percorso raggiunge la mappa e salva al frame 5 di `JA520.DIR` (ID 80), con la chiave e gli indizi della stanza degli specchi.
+
+Con il salvataggio all’arrivo, `alicia-outcome.scenario` usa l’ascensore e apre l’appartamento di Joan. Il replay trova la spilla nell’armadio, riproduce il filmato 281 e legge il giornale in ufficio. F8 salva al frame 11 di `JO001002.DIR` con `gAliciaWin=1`, `gLatestHeadline=3`, la voce 22 del diario e i quattro esiti precedenti.
+
 ### Dati dei CD in cartelle separate
 
 Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.
