@@ -1,6 +1,6 @@
 # Attività aperte
 
-1. Riprendere il caso Pegasus dal corridoio della villa, al frame 48 di `WM116117.DIR`. Sono verificati il colloquio con Eddie, l’indizio della siringa, il contratto e il colloquio del personale. Restano il ritorno in ufficio e Manorwood. Il caso di Charlie è concluso e il bollettino alla radio è stato registrato. Verificare gli altri casi e i finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
+1. Riprendere il caso Pegasus all’arrivo a Manorwood, al frame 116 di `MA221.DIR`. Sono verificati il colloquio con Eddie, l’indizio della siringa, il contratto, il colloquio del personale e il viaggio da Winthrop a Manorwood. Il caso di Charlie è concluso e il bollettino alla radio è stato registrato. Verificare gli altri casi e i finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
 2. Registrare il primo avvio, confrontare con il proiettore originale e verificare quali risorse provengono dai diversi CD. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
 3. Verificare resa grafica, audio, video, cursori, animazioni, hotspot e transizioni in tutte le aree. Coprire condizioni positive e negative di navigazione.
 4. Verificare la progressione Lingo, gli enigmi, il diario, le eventuali operazioni d'inventario, gli eventi opzionali, i dialoghi e tutti i finali presenti nei dati.

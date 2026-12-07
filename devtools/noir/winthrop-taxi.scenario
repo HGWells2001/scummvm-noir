@@ -1,0 +1,31 @@
+# Embed the WM116117.DIR save after hearing the mansion staff.
+193000 click 470 325
+194000 shot winthrop-taxi-before-load
+194500 modal on
+195000 key f7
+196000 shotov winthrop-taxi-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot winthrop-taxi-after-load
+201000 click 10 300
+205000 click 318 232
+209000 click 10 300
+213000 click 71 255
+217000 click 303 229
+221000 click 353 241
+225000 click 402 262
+229000 click 288 191
+233000 click 328 293
+237000 click 10 300
+241000 click 386 274
+245000 click 332 269
+249000 click 272 319
+253000 click 272 319
+257000 click 630 300
+261000 click 303 322
+265000 click 348 260
+269000 click 181 263
+285000 shot winthrop-taxi-office
+288000 key f8
+290000 click 218 403
+294000 shot winthrop-taxi-saved
