@@ -319,6 +319,8 @@ Con il salvataggio della fotografia, `alicia-home-movie.scenario` installa la bo
 
 Con il salvataggio del filmato domestico, `alicia-to-scheherazade.scenario` apre la valigetta, registra l’IOU, apre la mappa e riproduce il viaggio. F8 salva al frame 11 di `SC401.DIR` (ID 110) con `gGotIOU=1` e la voce 74 del diario.
 
+Usare il salvataggio del filmato domestico ottenuto dopo aver esaminato la scatola di fiammiferi con `alicia-bartender.scenario`. Il replay prende l’IOU, raggiunge lo Scheherazade, bussa con il codice e mostra la fotografia al barista. Attende la fine del filmato 311 e salva al frame 75 di `SC402.DIR` (ID 111) con `gBartenderSawAlicia=1`, `gGotIOU=1` e la voce 1 del diario.
+
 ### Dati dei CD in cartelle separate
 
 Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.

@@ -1,0 +1,42 @@
+# Embed the native office save with the matchbook clue and the completed home movie.
+193000 click 470 325
+194000 shot alicia-bartender-before-load
+194500 modal on
+195000 key f7
+196000 shotov alicia-bartender-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot alicia-bartender-after-load
+201000 click 80 385
+207000 click 630 300
+211000 click 323 265
+215000 click 193 197
+219000 click 190 150
+223000 click 411 245
+227000 shot alicia-bartender-iou
+229000 click 390 280
+233000 click 320 240
+237000 click 330 40
+241000 click 141 198
+245000 click 605 78
+271000 shot alicia-bartender-arrival
+275000 click 320 295
+279000 click 230 335
+283000 click 221 352
+287000 click 630 300
+291000 click 445 295
+295000 click 356 340
+299000 click 216 316
+303000 click 309 291
+307000 click 299 240
+311000 click 320 240
+317000 shot alicia-bartender-door
+319000 click 270 250
+326000 shot alicia-bartender-inside
+329000 click 211 352
+333000 click 315 350
+345000 shot alicia-bartender-film
+375000 shot alicia-bartender-after
+379000 key f8
+381000 click 218 403
+385000 shot alicia-bartender-saved

@@ -1,6 +1,6 @@
 # Attività aperte
 
-1. Riprendere dalla fotografia e dal filmato domestico con i casi Charlie, Pegasus, Max e Watkins conclusi. La valigetta e il viaggio in taxi allo Scheherazade sono verificati. Usare il replay con la scatola di fiammiferi e la fotografia, entrare dalla porta laterale e verificare Alicia, Agnes e gli altri finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
+1. Riprendere al frame 75 di `SC402.DIR`, con i casi Charlie, Pegasus, Max e Watkins conclusi. La fotografia, il filmato domestico, i fiammiferi, l’IOU e il colloquio con il barista sono verificati. Proseguire con l’ingresso principale e la stanza degli specchi, poi verificare Alicia, Agnes e gli altri finali complessivi. Riprovare il ritiro della torcia alla prima visita del cassetto e il viaggio al magazzino tramite la mappa a difficoltà media.
 2. Registrare il primo avvio, confrontare con il proiettore originale e estendere la prova delle cartelle CD separate oltre il viaggio allo Scheherazade e verificare il cambio fisico del disco. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
 3. Verificare resa grafica, audio, video, cursori, animazioni, hotspot e transizioni in tutte le aree. Coprire condizioni positive e negative di navigazione.
 4. Verificare la progressione Lingo, gli enigmi, il diario, le eventuali operazioni d'inventario, gli eventi opzionali, i dialoghi e tutti i finali presenti nei dati.
