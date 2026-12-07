@@ -1,0 +1,39 @@
+# Embed the native vault entry save with both codes.
+193000 click 470 325
+194000 shot watkins-vault-clues-before-load
+194500 modal on
+195000 key f7
+196000 shotov watkins-vault-clues-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot watkins-vault-clues-after-load
+201000 click 10 300
+205000 click 146 381
+209000 click 358 414
+215000 shot watkins-vault-clues-paperclip
+217000 click 80 400
+221000 click 10 300
+225000 click 235 227
+229000 click 630 300
+233000 click 246 170
+237000 click 630 300
+241000 click 216 313
+245000 click 350 202
+249000 click 320 240
+253000 click 630 300
+257000 click 630 300
+261000 click 630 300
+265000 click 320 240
+269000 click 362 333
+273000 click 418 230
+277000 click 236 254
+283000 shot watkins-vault-clues-photo
+285000 click 320 240
+289000 click 80 400
+293000 click 80 400
+297000 click 564 90
+301000 click 227 227
+350000 shot watkins-vault-clues-phone
+353000 key f8
+355000 click 218 403
+359000 shot watkins-vault-clues-saved

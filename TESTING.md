@@ -297,6 +297,12 @@ Con quel salvataggio, `mannie-secret-room.scenario` aziona la leva, sposta lo sc
 
 Incorporare il salvataggio della stanza segreta in `mannie-return.scenario`. Il replay attraversa il retro, torna in strada e raggiunge la porta di Slayton passando per le scale. F8 salva al frame 148 di `JO001.DIR` con `gGotBookCodes=1`, `gPhoneRinging=1` e trentotto voci del diario.
 
+### Cassaforte del Bradbury
+
+Usare il rientro di `mannie-return.scenario` con `watkins-with-codes.scenario` e la data di lunedì. Il percorso risponde al telefono, torna al Bradbury, apre lo studio e riaccende la luce. F8 salva al frame 35 di `WO510B.DIR` con `gGotBookCodes=1`.
+
+Con quel salvataggio, `watkins-vault-open.scenario` ruota le tre manopole e apre la cassaforte. F8 salva al frame 163 di `WO511.DIR` (ID 47). Con `watkins-vault-clues.scenario`, F8 salva al frame 124 con `gGotPaperClip=1`, `gSawJoanPic=1`, `gVisitVault=1` e `gIncomingCall=1`.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
