@@ -145,6 +145,10 @@ Aggiungere `225000 key f8` e `227000 click 218 403` a `warehouse-window.scenario
 
 Usare quel salvataggio con `devtools/noir/warehouse-to-harbor.scenario`. Il replay legge la polizza di carico, esegue lo script 42, seleziona il viaggio previsto a difficoltà facile, riproduce il filmato e carica `CS630.DIR`. F8 ha prodotto un salvataggio da 335 byte al frame 5, con tre voci del diario. Nel file risultano registrati l'indizio della polizza, il camion spostato e il Geiger acceso e raccolto. SHA-256 della cattura `harbor-saved` `9c9344f01e6ea665a93563c4a23240c0b28834c3e7d2d40e9473f53752cb96fb`.
 
+### Ripristino al porto e accesso alla zona di carico
+
+Incorporare il salvataggio del porto in `devtools/noir/harbor-to-cargo.scenario`. Attendere, nell'ordine, `CS630.DIR` e `CS631.DIR`, e le catture `cargo-after-load.png` e `cargo-entry.png`. La cattura `cargo-after-load.png` coincide byte per byte con `harbor-saved.png`. Il percorso prosegue sulla nave e F8 salva al frame 4 del filmato `CS631.DIR` (ID 51), con le tre voci del diario e gli oggetti precedenti. È stato ripetuto anche il ripristino del camion prima dell'accesso alla finestra.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

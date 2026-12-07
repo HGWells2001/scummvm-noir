@@ -12,10 +12,18 @@ index 076d5d4123b8b41ee7af27b86f525cc8cd625e04..cb73ac388ef7d7bc83925086d7c6841b
  	MACGAME2_l("nycalling", "", "NYC_PPC",			 "r:67c3c173091ee69b1e67a5ac494cc3c7",  108452,
  								"MOVIES/APMENU.DXR", "d:4df767847ad7063a071b8607de8b6d92",	 47272, Common::JA_JPN, 501),
 diff --git a/engines/director/director.h b/engines/director/director.h
-index 82b393d4d0d2b1ae0ec9e81f6df7001a51a4d007..41e48a7e51341350ce1bef2d57c6789f7e0eea03 100644
+index 82b393d4d0d2b1ae0ec9e81f6df7001a51a4d007..6db55c74413420dcecb3cdae49e2d1f96e87e676 100644
 --- a/engines/director/director.h
 +++ b/engines/director/director.h
-@@ -253,7 +253,7 @@ public:
+@@ -108,6 +108,7 @@ struct MovieReference {
+ 	Common::String movie;
+ 	Common::String frameS;
+ 	int frameI;
++	bool restoreFrameAfterStart = false;
+ 
+ 	MovieReference() { frameI = -1; }
+ };
+@@ -253,7 +254,7 @@ public:
  	Common::Array<Common::Event> _injectedEvents;
  
  	// game-quirks.cpp
@@ -67,6 +75,24 @@ index 9a69e22083bf0c35419438e93571020aed7be847..7fd8c7ff3a4e13da282da75387e87887
  		return;
  
  	warning("LB::b_open(): Unsupported command open encountered -> The movie tried to open %s %s", ex.asString().c_str(), d.type != VOID ? d.asString().c_str() : "");
+diff --git a/engines/director/lingo/lingo-funcs.cpp b/engines/director/lingo/lingo-funcs.cpp
+index 563125e734665c0c1f1b34037ee85c895411f172..c4676725094a68fc1b1c6396b122c59bfef13e1b 100644
+--- a/engines/director/lingo/lingo-funcs.cpp
++++ b/engines/director/lingo/lingo-funcs.cpp
+@@ -92,6 +92,13 @@ void Lingo::func_goto(Datum &frame, Datum &movie, bool calledfromgo) {
+ 		} else if (frame.type != VOID) {
+ 			debugC(3, kDebugLingoExec, "Lingo::func_goto(): going to movie \"%s\", frame %d", movieFilenameRaw.c_str(), frame.asInt());
+ 			stage->_nextMovie.frameI = frame.asInt();
++			if (!strcmp(_vm->getGameId(), "noir") && !_state->callstack.empty()) {
++				const Common::String *handler = _state->callstack.back()->sp.name;
++				// The native save loader supplies an absolute frame. Some movies
++				// advance the initial frame in startMovie as part of normal entry.
++				stage->_nextMovie.restoreFrameAfterStart = handler &&
++					(handler->equalsIgnoreCase("hLoad") || handler->equalsIgnoreCase("hMainExitFrame"));
++			}
+ 		} else {
+ 			debugC(3, kDebugLingoExec, "Lingo::func_goto(): going to start of movie \"%s\"", movieFilenameRaw.c_str());
+ 		}
 diff --git a/engines/director/lingo/xlibs/f/fileio.cpp b/engines/director/lingo/xlibs/f/fileio.cpp
 index 76a2cccf89120bbcdb110f04d91a75969cb253cc..715b5b47e7bb1905ff45b8cf6b6fbe302a549a2b 100644
 --- a/engines/director/lingo/xlibs/f/fileio.cpp
@@ -180,6 +206,51 @@ index c4fa2d0ec78a6058f2771a5bac482aa8eefdfb31..a3f8c1019dda1d9c9eae07d240dc7b92
  	if (browser.runModal() <= 0) {
  		return Common::String();
  	}
+diff --git a/engines/director/window.cpp b/engines/director/window.cpp
+index 4b3ac67397dd3857c147c648b678028eea50140f..c8a4eab033edddb30e164d7dc4ab114a53fee78e 100644
+--- a/engines/director/window.cpp
++++ b/engines/director/window.cpp
+@@ -547,6 +547,7 @@ bool Window::setNextMovie(Common::String &movieFilenameRaw) {
+ 	}
+ 
+ 	_nextMovie.movie = _fileName.toString(g_director->_dirSeparator);
++	_nextMovie.restoreFrameAfterStart = false;
+ 
+ 	return true;
+ }
+@@ -623,6 +624,7 @@ bool Window::loadNextMovie() {
+ 			_currentMovie->getScore()->setCurrentFrame(_nextMovie.frameI);
+ 			_nextMovie.frameI = -1;
+ 		}
++		_nextMovie.restoreFrameAfterStart = false;
+ 		return true;
+ 	}
+ 
+@@ -740,7 +742,7 @@ bool Window::step() {
+ 					_nextMovie.frameS.clear();
+ 				}
+ 
+-				if (_nextMovie.frameI != -1) {
++				if (_nextMovie.frameI != -1 && !_nextMovie.restoreFrameAfterStart) {
+ 					_currentMovie->getScore()->setCurrentFrame(_nextMovie.frameI);
+ 					_nextMovie.frameI = -1;
+ 				}
+@@ -776,7 +778,15 @@ bool Window::step() {
+ 					_currentMovie->getScore()->_disableGoPlayUpdateStage = false;
+ 				}
+ 
++				int restoredFrame = -1;
++				if (_nextMovie.restoreFrameAfterStart) {
++					restoredFrame = _nextMovie.frameI;
++					_nextMovie.frameI = -1;
++					_nextMovie.restoreFrameAfterStart = false;
++				}
+ 				_currentMovie->getScore()->startPlay();
++				if (restoredFrame >= 0 && _nextMovie.movie.empty())
++					_currentMovie->getScore()->setCurrentFrame(restoredFrame);
+ 				if (_startFrame != -1) {
+ 					_currentMovie->getScore()->setCurrentFrame(_startFrame);
+ 					_startFrame = -1;
 diff --git a/graphics/macgui/macwindowmanager.cpp b/graphics/macgui/macwindowmanager.cpp
 index 69c82ab5b4994d244ea5d222e159712a437fa76c..c53f89e6078032554d575baff79d35776623bd01 100644
 --- a/graphics/macgui/macwindowmanager.cpp
