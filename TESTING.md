@@ -155,6 +155,8 @@ Con la baseline da 200 secondi, `devtools/noir/office-flashlight-drawer.scenario
 
 Con il salvataggio della torcia, `devtools/noir/flashlight-to-intercom.scenario` torna all’interfono e riceve il messaggio. F8 salva al frame 103 di `JO001002.DIR`, con la torcia e la voce del diario ancora presenti.
 
+Usare il salvataggio dopo l’interfono in `devtools/noir/flashlight-to-chinatown.scenario`. Il percorso esce dalla scrivania, raggiunge la mappa attraverso `JO001003.DIR` e passa da `MOVIES.DIR` a `CT601.DIR`. F8 salva al frame 10 di `CT601.DIR` (ID 60) con la torcia e la voce 72 del diario.
+
 ### Accesso alla stiva
 
 Incorporare il salvataggio di `harbor-to-cargo.scenario` in `devtools/noir/cargo-to-hold.scenario`. Attendere `CS631.DIR` e `CS634.DIR` e le catture `hold-after-load.png`, `hold-entry.png` e `hold-saved.png`. La scena ripristinata coincide con `cargo-saved.png`. F8 salva al frame 9 di `CS634.DIR` (ID 53).

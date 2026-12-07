@@ -1,0 +1,20 @@
+# Embed the office intercom save with the flashlight picked up.
+193000 click 470 325
+194000 shot flash-map-before-load
+194500 modal on
+195000 key f7
+196000 shotov flash-map-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot flash-map-after-load
+201000 click 390 292
+205000 click 630 300
+209000 click 630 300
+213000 click 420 252
+218000 click 330 130
+222000 click 435 245
+226000 click 374 201
+250000 shot flash-map-arrival
+252000 key f8
+254000 click 218 403
+258000 shot flash-map-saved
