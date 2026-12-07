@@ -177,6 +177,14 @@ Incorporare il salvataggio di `charlie-outcome.scenario` in `charlie-to-office-r
 
 Usare questo salvataggio con `office-map-racetrack.scenario`. Attendere `JO001003.DIR`, `MOVIES.DIR` e `ST101102.DIR`. Il replay seleziona Santa Anita dalla mappa e salva all’arrivo al frame 20 (ID 130). Incorporare il file in `racetrack-stables.scenario` per aprire il portone e raggiungere `ST102103.DIR`. F8 salva l’ingresso al frame 14 (ID 131) con i sei indizi precedenti.
 
+### Indizi di Pegasus e viaggio alla villa Winthrop
+
+Incorporare il salvataggio di `racetrack-stables.scenario` in `stables-to-eddie.scenario`. Il percorso visita il box di Pegasus e avvia il filmato di Eddie. Attendere `ST102103.DIR`, `MOVIES.DIR` e di nuovo `ST102103.DIR`. Il replay lascia terminare il filmato. F8 salva al frame 52 con la voce 15 del diario. Le tre catture durante il filmato mostrano fotogrammi diversi.
+
+Con quel salvataggio, `pegasus-syringe.scenario` apre il lucchetto e la porta del box, accende la luce e trova la siringa. Lo script 112 registra l’indizio. F8 salva al frame 171 con la voce 47 del diario.
+
+Incorporare il salvataggio della siringa in `pegasus-to-winthrop.scenario`. Il percorso esamina i documenti del box e, in modalità facile, sceglie la villa dalla schermata dell’indizio. Attendere `ST102103.DIR`, `MOVIES.DIR` e `WM110.DIR`. F8 salva al frame 5 della villa (ID 160) con dieci voci del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

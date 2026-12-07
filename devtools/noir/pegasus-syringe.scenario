@@ -1,0 +1,33 @@
+# Embed the ST102103.DIR save after receiving the stall key from Eddie.
+193000 click 470 325
+194000 shot pegasus-before-load
+194500 modal on
+195000 key f7
+196000 shotov pegasus-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot pegasus-after-load
+201000 click 128 253
+205000 click 270 246
+209000 click 123 404
+213000 click 259 279
+217000 click 259 279
+221000 click 156 274
+225000 click 335 240
+229000 click 630 300
+233000 click 630 300
+237000 click 346 312
+241000 click 340 286
+245000 click 540 90
+249000 shot pegasus-stall-light
+251000 click 630 300
+255000 click 630 300
+259000 click 630 300
+263000 click 320 454
+267000 click 256 279
+271000 click 256 279
+275000 click 256 279
+282000 shot pegasus-syringe
+285000 key f8
+287000 click 218 403
+291000 shot pegasus-saved

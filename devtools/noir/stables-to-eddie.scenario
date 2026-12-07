@@ -1,0 +1,26 @@
+# Embed the ST102103.DIR save outside the stables.
+193000 click 470 325
+194000 shot eddie-before-load
+194500 modal on
+195000 key f7
+196000 shotov eddie-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot eddie-after-load
+201000 click 630 300
+205000 click 128 253
+209000 click 270 246
+213000 shot eddie-pegasus-stall
+215000 click 540 440
+219000 click 630 300
+223000 click 630 300
+227000 click 630 300
+231000 click 65 211
+236000 shot eddie-film
+275000 shot eddie-film-middle
+315000 shot eddie-film-late
+345000 shot eddie-after-film
+354000 key f8
+356000 shotov eddie-save-form
+357000 click 218 403
+362000 shot eddie-saved
