@@ -1,0 +1,35 @@
+# Embed the native save after the bartender examines the Alicia photo.
+193000 click 470 325
+194000 shot alicia-club-main-before-load
+194500 modal on
+195000 key f7
+196000 shotov alicia-club-main-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot alicia-club-main-after-load
+201000 click 10 300
+205000 click 186 282
+209000 click 300 254
+213000 shot alicia-club-main-poster
+215000 click 300 254
+219000 click 10 300
+223000 click 10 300
+227000 click 518 320
+231000 click 431 265
+235000 click 395 268
+239000 click 315 240
+245000 shot alicia-club-main-exterior
+247000 click 630 300
+251000 click 249 330
+255000 click 630 300
+259000 click 338 253
+263000 click 630 300
+267000 click 322 240
+271000 click 320 240
+278000 shot alicia-club-main-entry
+281000 click 440 387
+310000 shot alicia-club-main-film
+350000 shot alicia-club-main-after
+353000 key f8
+355000 click 218 403
+359000 shot alicia-club-main-saved
