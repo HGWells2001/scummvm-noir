@@ -357,6 +357,13 @@ Lo stesso salvataggio della scatola alimenta `agnes-observatory-ambush.scenario`
 
 Usare il giornale del percorso positivo con `noir-finale.scenario`. Il replay chiude il giornale e accende la radio. Riproduce il filmato 221 (`001-99S.SMK`) e raggiunge la schermata italiana con i crediti e il pulsante per giocare ancora. F8 salva al frame 446 di `JO001002.DIR` con i sei esiti positivi e `gNaziVictory=0`. La diramazione negativa originale di Watkins raggiunge lo stesso frame con `gNaziVictory=1`.
 
+### Diramazioni con rientro al giornale
+
+- `charlie-tong.scenario` usa il salvataggio di `chinatown-den.scenario`. Il percorso bussa alla porta senza avere preso l’arma e riproduce il filmato 261. F8 salva al frame 57 di `JO001002.DIR` con `gChineseShootOut=1`, `gChineseWin=0` e `gLatestHeadline=7`.
+- `charlie-gutter.scenario` usa il salvataggio di `harbor-to-cargo.scenario`. Il percorso segue il ponte superiore e apre la porta che attiva il filmato 250. F8 salva al frame 71 di `JO001002.DIR` con `gChineseWin=0` e `gLatestHeadline=8`.
+- `pegasus-guard-outcome.scenario` usa il salvataggio di `pollock-vial-and-call-wait.scenario`. Dopo la chiamata il percorso va verso la porta secondaria senza l’arma e riproduce il filmato 321. F8 salva al frame 71 di `JO001002.DIR` con `gWinthropWin=0`, `gChineseWin=1` e `gLatestHeadline=8`. Gli indizi del percorso andato a vuoto sono rimossi secondo le regole originali.
+- `mannie-gutter.scenario` parte dal salvataggio di `mannie-map-room-clues.scenario`. Il replay usa il comando della stanza segreta, riproduce il filmato 306 e salva al frame 71 di `JO001002.DIR` con trenta voci del diario.
+
 ### Dati dei CD in cartelle separate
 
 Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.

@@ -1,6 +1,6 @@
 # Attività aperte
 
-1. Il percorso a difficoltà facile dalla partita iniziale al finale positivo e ai crediti è verificato. Riprendere dalle diramazioni Tong, GuardShoot e Gutter e dal viaggio al magazzino tramite la mappa in modalità media.
+1. Il percorso a difficoltà facile dalla partita iniziale al finale positivo e ai crediti è verificato. Sono verificati i rami Tong, GuardShoot e Gutter. Riprendere dal viaggio al magazzino tramite la mappa in modalità media.
 2. Registrare il primo avvio, confrontare con il proiettore originale e estendere la prova delle cartelle CD separate oltre il viaggio allo Scheherazade e verificare il cambio fisico del disco. Correggere eventuali problemi Director riproducibili di risoluzione dei percorsi, FileIO e riproduzione Smacker.
 3. Verificare resa grafica, audio, video, cursori, animazioni, hotspot e transizioni in tutte le aree. Coprire condizioni positive e negative di navigazione.
 4. Verificare la progressione Lingo, gli enigmi, il diario, le eventuali operazioni d'inventario, gli eventi opzionali, i dialoghi e tutti i finali presenti nei dati.

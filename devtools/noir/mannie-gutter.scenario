@@ -1,0 +1,18 @@
+# Embed the native save in the bookstore secret room.
+193000 click 470 325
+194000 shot mannie-gutter-before-load
+194500 modal on
+195000 key f7
+196000 shotov mannie-gutter-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot mannie-gutter-after-load
+201000 click 10 300
+205000 click 214 172
+209000 click 379 355
+246000 shot mannie-gutter-playing
+299000 shot mannie-gutter-headline
+301000 modal on
+304000 key f8
+306000 click 218 403
+310000 shot mannie-gutter-saved
