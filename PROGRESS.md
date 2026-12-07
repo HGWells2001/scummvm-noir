@@ -22,7 +22,7 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere dal frame 147 di `JA525.DIR`, ottenuto con `devtools/noir/joan-diary.scenario`. Il percorso ha usato la chiave per raggiungere il piano di Joan, entrare nell’appartamento e leggere il diario. Il salvataggio contiene i tre esiti e ventidue voci del diario. Proseguire con le lettere di Joan e i casi Watkins, Agnes e Alicia. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere dal frame 10 di `WR530.DIR`, ottenuto con `devtools/noir/joan-letters-to-watkins.scenario`. Il percorso ha letto il diario e le lettere di Joan e ha raggiunto la casa di Watkins. Il salvataggio contiene i tre esiti e ventitré voci del diario. Proseguire con Watkins, Agnes e Alicia. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 

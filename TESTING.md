@@ -243,6 +243,8 @@ Con quel salvataggio, `joan-elevator.scenario` raggiunge e usa la serratura. F8 
 
 Incorporare questo salvataggio in `joan-diary.scenario`. Il replay apre il cassetto accanto al telefono e legge il diario. F8 salva al frame 147 di `JA525.DIR` con `gViewedDiary=1` e la voce 23 del diario.
 
+Incorporare il salvataggio del diario in `joan-to-bath.scenario`. Il replay attraversa le stanze e salva al frame 29 di `JA522527.DIR` (ID 81). Usare il file con `joan-letters-to-watkins.scenario` per leggere le lettere. A difficoltà facile, le lettere permettono di viaggiare alla casa di Watkins. F8 salva al frame 10 di `WR530.DIR` (ID 170) con `gViewedLoveLetters=1` e la voce 53 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

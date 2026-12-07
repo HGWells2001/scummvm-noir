@@ -1,0 +1,20 @@
+# Embed the native save entering the bathroom after reading the diary.
+193000 click 470 325
+194000 shot joan-letters-before-load
+194500 modal on
+195000 key f7
+196000 shotov joan-letters-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot joan-letters-after-load
+201000 click 429 333
+205000 click 382 287
+209000 click 452 193
+213000 click 320 240
+217000 click 320 240
+221000 shot joan-letters-open
+223000 click 320 240
+230000 shot joan-letters-watkins
+233000 key f8
+235000 click 218 403
+239000 shot joan-letters-watkins-saved
