@@ -303,6 +303,12 @@ Usare il rientro di `mannie-return.scenario` con `watkins-with-codes.scenario` e
 
 Con quel salvataggio, `watkins-vault-open.scenario` ruota le tre manopole e apre la cassaforte. F8 salva al frame 163 di `WO511.DIR` (ID 47). Con `watkins-vault-clues.scenario`, F8 salva al frame 124 con `gGotPaperClip=1`, `gSawJoanPic=1`, `gVisitVault=1` e `gIncomingCall=1`.
 
+### Esiti del caso Watkins
+
+Usare il salvataggio del telefono con `watkins-outcome.scenario`. Il replay risponde al telefono, raggiunge gli ingranaggi, usa la graffetta e attende la conclusione originale. F8 salva al frame 11 di `JO001002.DIR` con `gWatkinsWin=1`, `gLatestHeadline=2`, `gMayorCall=1` e la voce 14 del diario.
+
+Con il medesimo salvataggio del telefono, `watkins-vault-timeout.scenario` attende davanti alla porta senza usare la graffetta. Il replay raggiunge la schermata `GameLoose` e salva al frame 446 di `JO001002.DIR` con `gNaziVictory=1`, `gWatkinsWin=0` e la voce 55 del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

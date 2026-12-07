@@ -1,6 +1,6 @@
 # Noir in ScummVM
 
-Stato **INCOMPLETO**. Il supporto sperimentale dell’edizione Windows italiana usa il runtime Director 5. La build riconosce i dati originali e riproduce l’introduzione, l’ufficio e la conclusione dei casi Charlie, Pegasus e Max.
+Stato **INCOMPLETO**. Il supporto sperimentale dell’edizione Windows italiana usa il runtime Director 5. La build riconosce i dati originali e riproduce l’introduzione, l’ufficio e la conclusione dei casi Charlie, Pegasus, Max e Watkins.
 
 ## Build e verifiche
 
@@ -22,7 +22,7 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere al frame 124 di `WO511.DIR`, ottenuto con `devtools/noir/watkins-vault-clues.scenario`. Il percorso ha riaperto lo studio e usa i codici di Mannie per entrare nella cassaforte. Il salvataggio contiene la graffetta, la fotografia e la chiamata in arrivo, oltre ai tre esiti e a trentanove voci del diario. Proseguire con la conclusione di Watkins e i casi Agnes e Alicia. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere al frame 11 di `JO001002.DIR`, ottenuto con `devtools/noir/watkins-outcome.scenario`. Il percorso ha impedito il furto dalla cassaforte e ha mostrato il giornale. Il salvataggio contiene quattro esiti e quaranta voci del diario. Dal medesimo salvataggio precedente, lasciare scadere il tempo raggiunge anche la schermata originale di sconfitta. Proseguire con Alicia e Agnes. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, gli altri finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 
