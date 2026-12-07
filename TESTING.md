@@ -205,6 +205,8 @@ Incorporare il salvataggio ottenuto con `office-map-manorwood.scenario` in `mano
 
 Usare il file con `manorwood-bus.scenario`. Il replay sale sul bus e torna in `JO001.DIR`. F8 salva al frame 148 con `gPhoneRinging=1`. Lo scenario `office-bottle.scenario` apre e illumina il ripostiglio usando quel salvataggio. Lo script 18 registra il ritiro della bottiglia e F8 salva al frame 30 di `JO001003.DIR` (ID 22), con `gGotBottle=1` e la voce 71 del diario.
 
+Incorporare questo salvataggio in `bottle-to-manorwood.scenario`. Il percorso torna alla mappa, riproduce il viaggio, apre l’ingresso e passa da `SH120.DIR` a `SH121122.DIR`. F8 salva al frame 207 di `SH121122.DIR` (ID 121) con la bottiglia e le tredici voci del diario.
+
 ### Casa di Max
 
 Dal salvataggio dopo il taxi, `office-map-max.scenario` usa il riquadro di Max e raggiunge `MA221.DIR` (ID 90). F8 salva al frame 116. Lo scenario `max-apartment.scenario` attraversa le scale di servizio e passa a `MA226228.DIR`. F8 salva al frame 24 (ID 91) con `gVisitMax=1`. I nomi delle destinazioni seguono lo stato di gioco osservato nei filmati originali.
