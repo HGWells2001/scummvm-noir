@@ -343,6 +343,12 @@ Usare il salvataggio della telefonata con `agnes-bedroom-return.scenario`. Il re
 
 Usare quel salvataggio con `agnes-ransom-note.scenario`. Il replay esamina la scena della camera e attende il filmato 234. Apre il foglio e lascia terminare il filmato 235. F8 salva all’esterno al frame 147 di `AS301.DIR` (ID 30) con `gGotRansomNote=1` e la voce 79 del diario.
 
+### Registratore e osservatorio
+
+Usare il salvataggio del riscatto con `agnes-recorder.scenario`. Il replay prende il taxi, risponde al telefono, apre la cassaforte e recupera il filo di Agnes. Usa il registratore e lascia terminare il viaggio 273. F8 salva al frame 53 di `GO310.DIR` (ID 70) con `gGotWireRecorder=1` e la voce 80 del diario.
+
+Usare il salvataggio all’arrivo con `agnes-observatory-box.scenario`. Il replay entra nell’osservatorio, raggiunge gli ambienti inferiori e osserva la scatola di Wo-Tan. F8 salva al frame 151 di `GO311.DIR` (ID 71) con `gSawWoTanBox=1` e il registratore.
+
 ### Dati dei CD in cartelle separate
 
 Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.
