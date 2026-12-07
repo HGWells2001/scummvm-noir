@@ -171,6 +171,12 @@ Per raggiungere la stiva illuminata, usare il salvataggio di `flashlight-to-chin
 - `cargo-lower-hold.scenario` sfrutta l’indizio per aprire il passaggio. Attendere `CS633.DIR` e `CS635.DIR`. F8 salva al frame 9 di `CS635.DIR` (ID 54).
 - `charlie-outcome.scenario` aziona il comando della scena. Lo script 60 avvia il filmato di conclusione. La sequenza passa da `CS635.DIR` a `MOVIES.DIR` e quindi torna in `JO001002.DIR`. La cattura `charlie-outcome-return.png` mostra il giornale con il titolo e il sottotitolo in italiano. F8 salva al frame 47, con `gChineseWin=1`, cinque indizi precedenti e la voce 10 del diario. Il replay usa salvataggi prodotti dal gioco lungo l’intero percorso.
 
+### Radio e viaggio alle scuderie di Santa Anita
+
+Incorporare il salvataggio di `charlie-outcome.scenario` in `charlie-to-office-radio.scenario`. Il percorso chiude il giornale, raggiunge la radio e fa partire il bollettino su Agnes con lo script 91. F8 salva al frame 164 di `JO001002.DIR` con `gHeardRadio=1` e `gChineseWin=1`.
+
+Usare questo salvataggio con `office-map-racetrack.scenario`. Attendere `JO001003.DIR`, `MOVIES.DIR` e `ST101102.DIR`. Il replay seleziona Santa Anita dalla mappa e salva all’arrivo al frame 20 (ID 130). Incorporare il file in `racetrack-stables.scenario` per aprire il portone e raggiungere `ST102103.DIR`. F8 salva l’ingresso al frame 14 (ID 131) con i sei indizi precedenti.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.

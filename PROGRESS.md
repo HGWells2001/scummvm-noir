@@ -14,12 +14,14 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 - Il replay attraversa la nave e raggiunge la stiva. Dopo avere raccolto la torcia, si conserva la voce 72 del diario fino alla stiva illuminata in `CS633.DIR`. Il percorso esamina il carico con il Geiger, apre il passaggio verso `CS635.DIR`, riproduce il filmato di conclusione e mostra il giornale nell’ufficio. Il salvataggio registra `gChineseWin=1` e la voce 10 del diario.
 - Il caricamento respinge un salvataggio troncato. L’ufficio, la scala, l’indizio del calendario, lo spostamento del camion e gli accessi alla nave sono verificati con salvataggi originali. Nel caso del porto il ripristino applica il frame assoluto dopo lo script di avvio. Il PNG ripristinato coincide con quello della scena salvata.
 
+- Dall’ufficio dopo il caso di Charlie si accende la radio e si registra il bollettino su Agnes. La mappa consente di raggiungere Santa Anita. Il percorso apre il portone e salva all’ingresso delle scuderie in `ST102103.DIR`.
+
 ## Bug e punto di ripresa
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere dal salvataggio al frame 47 di `JO001002.DIR` ottenuto con `devtools/noir/charlie-outcome.scenario`. Il caso di Charlie è verificato fino al ritorno in ufficio, con sei voci del diario. La procedura e le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). Gli altri casi, la partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere dal salvataggio al frame 14 di `ST102103.DIR` ottenuto con `devtools/noir/racetrack-stables.scenario` e proseguire con le indagini su Pegasus. Il caso di Charlie è verificato fino al ritorno in ufficio, con sei voci del diario. La procedura e le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). Gli altri casi, la partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 
-L’ultima patch del runtime verificata su GitHub è la revisione `a2ac56524d212f4ea6c0c576f8326a61bec8a99b`. Il percorso con la torcia fino a Chinatown è nella revisione `0046f953f920ed96bdd4b42fa51e43450425ca7a`. Gli aggiornamenti si pubblicano dal checkout `D:/scummvm-noir-package` e si verificano sul ramo [main](https://github.com/HGWells2001/scummvm-noir/tree/main).
+L’ultima patch del runtime verificata su GitHub è la revisione `a2ac56524d212f4ea6c0c576f8326a61bec8a99b`. Il percorso con la torcia fino a Chinatown è nella revisione `0046f953f920ed96bdd4b42fa51e43450425ca7a`. La conclusione del caso di Charlie è nella revisione `7c61b6de99906555782f2a5693ac9c02a8a2d466`. Gli aggiornamenti si pubblicano dal checkout `D:/scummvm-noir-package` e si verificano sul ramo [main](https://github.com/HGWells2001/scummvm-noir/tree/main).
