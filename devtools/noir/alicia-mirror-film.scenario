@@ -1,0 +1,52 @@
+# Embed the native save after paying the Scheherazade doorman.
+193000 click 470 325
+194000 shot alicia-mirror-film-before-load
+194500 modal on
+195000 key f7
+196000 shotov alicia-mirror-film-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot alicia-mirror-film-after-load
+201000 click 214 306
+205000 click 344 272
+209000 click 140 320
+215000 click 630 300
+219000 click 338 260
+226000 shot alicia-mirror-film-suite-entry
+229000 click 320 260
+233000 click 320 260
+237000 click 270 317
+241000 click 10 300
+245000 click 10 300
+249000 click 354 304
+253000 click 180 270
+258000 shot alicia-mirror-film-suite
+261000 click 320 240
+265000 click 10 300
+269000 click 297 237
+273000 click 320 240
+277000 click 303 252
+281000 click 340 300
+286000 click 630 300
+290000 click 256 260
+294000 click 267 259
+298000 click 496 240
+302000 click 320 266
+306000 click 379 240
+312000 shot alicia-mirror-film-secret-room
+315000 click 433 206
+319000 click 630 300
+323000 click 342 295
+327000 click 438 226
+331000 click 395 296
+345000 shot alicia-mirror-film-view
+403000 shot alicia-mirror-film-control-return
+406000 click 90 240
+410000 click 100 100
+414000 click 630 300
+418000 click 207 240
+439000 shot alicia-mirror-film-playing
+470000 shot alicia-mirror-film-office
+473000 key f8
+475000 click 218 403
+479000 shot alicia-mirror-film-saved

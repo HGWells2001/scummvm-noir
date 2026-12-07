@@ -323,6 +323,8 @@ Usare il salvataggio del filmato domestico ottenuto dopo aver esaminato la scato
 
 Usare il salvataggio del barista con `alicia-club-main.scenario`. Il replay legge la locandina, esce dalla porta laterale e raggiunge l’ingresso principale. Con l’IOU, i contanti e il diario già letto, riproduce il filmato 314. F8 salva al frame 62 di `SC404405.DIR` (ID 112) con `gVillaExplore=1` e la voce 25 del diario.
 
+Usare il salvataggio del portiere con `alicia-mirror-film.scenario`. Il replay visita la suite, sposta il drappo, passa nella stanza degli specchi e usa i comandi. Attende la fine della sequenza sonora prima di uscire e riproduce il filmato 318. F8 salva al frame 164 di `JO001002.DIR` con `gVisitSuite=1`, `gSawMirrorRoom=1` e le voci 42 e 31 del diario.
+
 ### Dati dei CD in cartelle separate
 
 Per il replay su due cartelle, impostare `path` alla cartella di dati del CD 1 con l’eseguibile italiano installato `NOIR.EXE`. Assegnare la cartella di dati del CD 2 a `-ExtraPath` dello script di replay. Conservare la sottocartella `MOVIES` in entrambe.
