@@ -1,6 +1,6 @@
 # Verifica di Noir
 
-La prova di base su ScummVM 2026.3.0 ha restituito «unknown game variant» per la cartella italiana. La stessa prova va ripetuta sul binario ricompilato.
+La prova di base su ScummVM 2026.3.0 ha restituito «unknown game variant» per la cartella italiana. La build con la patch riconosce automaticamente il gioco come `director:noir` con `Windows/Italian`. Il percorso verificato usa le risorse originali.
 
 Da MSYS2 MINGW64 nella radice del checkout:
 
@@ -51,7 +51,7 @@ Usare una cartella temporanea esistente per il parametro `ScratchDirectory` e in
     -ExtraPath 'D:\ScummVM'
 ```
 
-Il test usa SDL Surface e i driver fittizi di SDL. Crea una configurazione isolata, aggiunge il gioco, esegue i primi fotogrammi e lascia log e PNG nella cartella della prova. Il 7 dicembre 2026 ha generato 18 fotogrammi. La prova copre il rilevamento e l'inizio del proiettore. Per le interazioni serve una sequenza di eventi, e per l'uscita audio serve un driver reale.
+Il test usa SDL Surface e i driver fittizi di SDL. Crea una configurazione isolata, aggiunge il gioco, esegue i primi fotogrammi e lascia log e PNG nella cartella della prova. Il 7 dicembre 2026 ha generato 18 fotogrammi. La prova copre il rilevamento e l'inizio del proiettore. I replay delle sezioni successive verificano le interazioni. Il driver SDL `disk` consente di acquisire l’uscita audio in background.
 
 Prima della correzione di instradamento, il tracciamento di Director ha consegnato F8 (codice 100) a `DIALOG.DIR` mentre era visibile l'ufficio. Una seconda esecuzione ha registrato chiamate FileIO ma la directory di salvataggio di prova non conteneva un file. Le prove F8/F7 riuscite sono riportate qui sotto.
 
@@ -63,7 +63,7 @@ La registrazione estesa con `--record-duration=200000` ha raggiunto l'ufficio e 
 
 Nel playback da avvio normale, F8 raggiunge `JO001.DIR` e apre il dialogo di salvataggio. Confermando il nome suggerito da Noir, la build ha scritto `noir-win-it-SAVED001.TXT` (329 byte, intestazione `NOIRSAVED`). Le registrazioni, i log, le immagini e i salvataggi di prova sono rimasti fuori dal repository.
 
-Il caricamento è stato provato in una seconda sessione con lo stesso salvataggio inserito nell'intestazione di Event Recorder. Dopo un clic sulla scrivania, F7 ha aperto il dialogo da `JO001002.DIR`. Selezionando il file, FileIO ha letto tutti i 329 byte e lo stage è tornato a `JO001.DIR`. Il PNG a 640×480 dopo il caricamento ha lo stesso SHA-256 del fotogramma della scena salvata (`17f294d5ac79ccf4837088aa22c821a858f6d2b37400cd0d0973f5e0120f9482`). Il PNG della scrivania aveva un digest diverso. Sono ancora da provare salvataggi successivi e il ripristino dello stato degli enigmi.
+Il caricamento è stato provato in una seconda sessione con lo stesso salvataggio inserito nell'intestazione di Event Recorder. Dopo un clic sulla scrivania, F7 ha aperto il dialogo da `JO001002.DIR`. Selezionando il file, FileIO ha letto tutti i 329 byte e lo stage è tornato a `JO001.DIR`. Il PNG a 640×480 dopo il caricamento ha lo stesso SHA-256 del fotogramma della scena salvata (`17f294d5ac79ccf4837088aa22c821a858f6d2b37400cd0d0973f5e0120f9482`). Il PNG della scrivania aveva un digest diverso. Le sezioni successive coprono il ripristino di altri stati, inclusi gli indizi e gli esiti delle indagini.
 
 Per ripetere la prova registrare almeno 200 secondi con SDL Surface, Event Recorder e i driver SDL fittizi. Usare `devtools/noir/office-save.scenario` con `splice` e riprodurre il risultato. Preparare poi `office-load.scenario` con `splice --embed-save PATH`, passando il salvataggio effettivo prodotto nella prima riproduzione. Verificare sempre i tempi sulla propria baseline e usare una cartella di salvataggio isolata. I due scenari documentano i tempi e le coordinate usati nella prova a 640×480. La riproduzione di caricamento ha scritto le catture attese prima di essere terminata dal timeout mentre il gioco attendeva l'uscita.
 
