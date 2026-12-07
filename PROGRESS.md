@@ -1,6 +1,6 @@
 # Noir in ScummVM
 
-Stato **INCOMPLETO**. Il supporto sperimentale dell’edizione Windows italiana usa il runtime Director 5. La build riconosce i dati originali e riproduce l’introduzione, l’ufficio e la conclusione dei casi Charlie e Pegasus.
+Stato **INCOMPLETO**. Il supporto sperimentale dell’edizione Windows italiana usa il runtime Director 5. La build riconosce i dati originali e riproduce l’introduzione, l’ufficio e la conclusione dei casi Charlie, Pegasus e Max.
 
 ## Build e verifiche
 
@@ -22,7 +22,7 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere dal frame 25 di `US235237.DIR`, ottenuto con `devtools/noir/station-locker.scenario`. Il percorso dal bagno di Max ha attivato il viaggio a Union Station. Il replay ha aperto l’armadietto 135 con la chiave e ha letto il foglio. Il salvataggio contiene i due esiti, entrambe le chiavi e venti voci del diario. Proseguire verso il binario. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). Gli altri casi, la partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere dal frame 11 di `JO001002.DIR`, ottenuto con `devtools/noir/max-outcome.scenario`. Il percorso dal bagno di Max raggiunge Union Station, registra il foglio dell’armadietto 135, riproduce il filmato del capotreno e torna in ufficio. Il salvataggio contiene i tre esiti e ventuno voci del diario. Proseguire con i casi Agnes, Alicia e Watkins. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). La partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 

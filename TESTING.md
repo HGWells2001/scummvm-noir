@@ -231,6 +231,10 @@ Dopo la telefonata, usare il salvataggio del corridoio con `max-ticket-to-statio
 
 Lo scenario `station-to-locker-hall.scenario` attraversa il primo atrio e salva al frame 19 di `US235237.DIR` (ID 141). Usare il file con `station-locker.scenario` per aprire con la chiave l’armadietto 135 e leggere il foglio. F8 salva al frame 25 di `US235237.DIR`, con `gBaggageLockerView=1` e la voce 24 del diario.
 
+Usare il salvataggio dell’armadietto con `station-to-platform.scenario`. F8 salva al frame 19 di `US235238.DIR` (ID 142). Lo scenario `station-conductor.scenario` usa il file del binario, avvia il filmato 340 con lo script 41, lascia terminare il filmato e salva al frame 41 di `JO001002.DIR`, con la voce 49 del diario.
+
+`max-outcome.scenario` carica il salvataggio dopo il filmato e attiva lo script 26 in ufficio. F8 salva al frame 11 con `gMaxWin=1`, `gChineseWin=1`, `gWinthropWin=1` e ventuno voci del diario.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
