@@ -199,6 +199,12 @@ Usare `winthrop-taxi.scenario` con il salvataggio ottenuto dopo il colloquio all
 
 Incorporare questo salvataggio in `office-map-manorwood.scenario`. Attendere `JO001.DIR`, `JO001003.DIR`, `MOVIES.DIR` e `SH120.DIR`. F8 salva all’arrivo a Manorwood, al frame 5 (ID 120). Il contratto e il colloquio del personale restano registrati.
 
+### Guardiano di Manorwood e bottiglia
+
+Incorporare il salvataggio ottenuto con `office-map-manorwood.scenario` in `manorwood-watchman.scenario`. Il percorso raggiunge la porta e riproduce il filmato del guardiano. F8 salva al frame 137 di `SH120.DIR` con `gInfoSurlyGuard=1` e `gVisitManorWood=1`.
+
+Usare il file con `manorwood-bus.scenario`. Il replay sale sul bus e torna in `JO001.DIR`. F8 salva al frame 148 con `gPhoneRinging=1`. Lo scenario `office-bottle.scenario` apre e illumina il ripostiglio usando quel salvataggio. Lo script 18 registra il ritiro della bottiglia e F8 salva al frame 30 di `JO001003.DIR` (ID 22), con `gGotBottle=1` e la voce 71 del diario.
+
 ### Casa di Max
 
 Dal salvataggio dopo il taxi, `office-map-max.scenario` usa il riquadro di Max e raggiunge `MA221.DIR` (ID 90). F8 salva al frame 116. Lo scenario `max-apartment.scenario` attraversa le scale di servizio e passa a `MA226228.DIR`. F8 salva al frame 24 (ID 91) con `gVisitMax=1`. I nomi delle destinazioni seguono lo stato di gioco osservato nei filmati originali.

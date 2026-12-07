@@ -1,0 +1,20 @@
+# Embed the SH120.DIR save after speaking with the watchman.
+193000 click 470 325
+194000 shot manorwood-bus-before-load
+194500 modal on
+195000 key f7
+196000 shotov manorwood-bus-load-form
+196500 click 175 125
+197000 click 218 403
+199000 shot manorwood-bus-after-load
+201000 click 609 439
+205000 click 10 300
+209000 click 10 300
+213000 click 539 286
+217000 click 525 293
+221000 click 154 272
+225000 click 280 266
+239000 shot manorwood-bus-office
+242000 key f8
+244000 click 218 403
+248000 shot manorwood-bus-saved
