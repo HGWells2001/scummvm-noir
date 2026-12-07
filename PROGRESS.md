@@ -22,7 +22,7 @@ Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event
 
 La prima visita al cassetto apre correttamente il cassetto ma, nel replay provato, il clic sulla torcia non raggiunge lo script di ritiro. Il clic riesce dopo aver caricato il salvataggio del cassetto aperto. Il ripristino della porta della libreria presenta una differenza grafica di una colonna. Il motore cerca le risorse in una cartella unificata. Dei sei archivi in conflitto tra i dischi, la cartella locale usa le varianti del CD 2. Le differenze fuori da `Lscr` e la gestione dei dischi separati richiedono altre prove.
 
-Riprendere dal frame 24 di `MA226228.DIR`, ottenuto con `devtools/noir/max-apartment.scenario` dopo `office-desk-keys.scenario` e `office-keys-to-max.scenario`. Il salvataggio contiene i due esiti, entrambe le chiavi e diciassette voci del diario. Proseguire con gli indizi a casa di Max. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). Gli altri casi, la partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
+Riprendere dal frame 156 di MA226228.DIR, ottenuto con devtools/noir/max-first-clues.scenario. Il salvataggio contiene i due esiti, entrambe le chiavi e diciannove voci del diario, incluse le voci 54 e 29 per il biglietto di Watkins e il portafoglio. Proseguire con il telefono e il cestino a casa di Max. Le verifiche di ogni scenario sono in [TESTING.md](TESTING.md). Gli altri casi, la partita completa, i finali complessivi e il confronto con il proiettore originale sono ancora aperti.
 
 ## Pubblicazione
 

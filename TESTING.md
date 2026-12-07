@@ -221,6 +221,8 @@ Incorporare il salvataggio di `pegasus-outcome.scenario` in `office-desk-keys.sc
 
 Usare questo salvataggio con `office-keys-to-max.scenario`. Il replay sale alla mappa e salva al frame 116 di `MA221.DIR`. Il replay successivo con `max-apartment.scenario` salva al frame 24 di `MA226228.DIR` e conserva le chiavi, i due esiti e le diciassette voci del diario.
 
+Usare il salvataggio dell’appartamento con max-first-clues.scenario. Il replay legge il biglietto di Watkins ed esamina il portafoglio. F8 salva al frame 156 di MA226228.DIR con diciannove voci del diario, incluse la 54 e la 29.
+
 ### Uscita audio dell'introduzione
 
 Un avvio Windows senza Event Recorder ha usato `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=disk` e `SDL_DISKAUDIOFILE` impostato a un file PCM nella cartella di prova. Il mixer ha dichiarato 44100 Hz stereo con campioni a 16 bit. La prova ha catturato 34,273 secondi, con campioni diversi da zero dal blocco del quinto secondo. Durante la cattura Director ha aperto `MOVIES.DIR`. Il risultato conferma l'uscita del mixer nella prima parte dell'introduzione. La sincronizzazione e il confronto con l'audio originale restano da verificare. Il PCM resta locale.
