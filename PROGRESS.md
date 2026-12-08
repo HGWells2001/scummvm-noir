@@ -6,6 +6,8 @@ Stato **INCOMPLETO**. Il supporto sperimentale dell’edizione Windows italiana 
 
 Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event Recorder, alla revisione di sviluppo `00789f6adc1`. La suite standard passa con 424 test. Il recorder usa SDL con driver fittizi per riprodurre le sequenze in background. La prima parte dell’introduzione ha prodotto audio stereo a 44,1 kHz nel mixer. Una build diagnostica ha decodificato tutti i 61 filmati installati, per 35.072 fotogrammi. Una prova separata del finale ha verificato la corrispondenza di cinque campioni audio con la traccia originale.
 
+La build dell’8 dicembre 2026 ripristina i cursori contestuali nell’edizione italiana. Sono verificati la lente sull’interfono, la mano sulla torcia, le frecce di navigazione, la limitazione degli aiuti in modalità difficile e il salvataggio dopo l’interazione. La suite standard passa con 424 test.
+
 ## Giocabilità verificata
 
 - Dall’ufficio si accede al diario, all’interfono, all’agenzia, alle scale del Bradbury e alla strada. Il replay raggiunge la porta chiusa della libreria di Mannie sulla cartella unificata con i dati del CD 2.

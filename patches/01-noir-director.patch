@@ -1,3 +1,72 @@
+diff --git a/engines/director/cursor.cpp b/engines/director/cursor.cpp
+index c5db2e741b5d3ffaa72ee7e71ad0c65644ec28f8..b1816236fa683199890b16d0480a7381736d53de 100644
+--- a/engines/director/cursor.cpp
++++ b/engines/director/cursor.cpp
+@@ -84,8 +84,34 @@ void Cursor::readFromCast(Datum cursorCasts) {
+ 	if (_cursorResId.type == ARRAY && LC::eqData(_cursorResId, cursorCasts).asInt())
+ 		return;
+ 
+-	CastMemberID cursorId = cursorCasts.u.farr->arr[0].asMemberID();
+-	CastMember *cursorCast = g_director->getCurrentMovie()->getCastMember(cursorId);
++	Movie *movie = g_director->getCurrentMovie();
++	CastMemberID requestedCursor = cursorCasts.u.farr->arr[0].asMemberID();
++	CastMemberID requestedMask = cursorCasts.u.farr->arr.size() > 1 ?
++		cursorCasts.u.farr->arr[1].asMemberID() : CastMemberID();
++	CastMemberID cursorId = requestedCursor;
++	CastMemberID maskId = requestedMask;
++
++	// Noir's Italian scripts use legacy member numbers for the image/mask
++	// pairs that were moved to the Shared library. Each triplet starts with
++	// the keyboard sprite, followed by the mouse image and mask.
++	const int firstNoirCursor = 317;
++	const int lastNoirCursor = 374;
++	if (cursorCasts.u.farr->arr.size() == 2 &&
++			requestedCursor.castLib == DEFAULT_CAST_LIB && requestedMask.castLib == DEFAULT_CAST_LIB &&
++			requestedCursor.member >= firstNoirCursor && requestedCursor.member <= lastNoirCursor &&
++			(requestedCursor.member - firstNoirCursor) % 3 == 0 &&
++			requestedMask.member == requestedCursor.member + 1 &&
++			g_director->getPlatform() == Common::kPlatformWindows &&
++			g_director->getLanguage() == Common::IT_ITA && !strcmp(g_director->getGameId(), "noir")) {
++		const int sharedLib = movie->getCastLibIDByName("Shared");
++		if (sharedLib > 0) {
++			const int firstSharedCursor = 20;
++			cursorId = CastMemberID(firstSharedCursor + requestedCursor.member - firstNoirCursor, sharedLib);
++			maskId = CastMemberID(cursorId.member + 1, sharedLib);
++		}
++	}
++
++	CastMember *cursorCast = movie->getCastMember(cursorId);
+ 
+ 	if (!cursorCast || cursorCast->_type != kCastBitmap) {
+ 		warning("Cursor::readFromCast: No bitmap cast for cursor");
+@@ -93,10 +119,8 @@ void Cursor::readFromCast(Datum cursorCasts) {
+ 	}
+ 
+ 	CastMember *maskCast = nullptr;
+-	CastMemberID maskId;
+ 	if (cursorCasts.u.farr->arr.size() > 1) {
+-		maskId = cursorCasts.u.farr->arr[1].asMemberID();
+-		maskCast = g_director->getCurrentMovie()->getCastMember(maskId);
++		maskCast = movie->getCastMember(maskId);
+ 		if (!maskCast || maskCast->_type != kCastBitmap) {
+ 			warning("Cursor::readFromCast: Invalid bitmap mask for cursor, ignoring");
+ 			maskCast = nullptr;
+@@ -166,12 +190,12 @@ void Cursor::readFromCast(Datum cursorCasts) {
+ 	_cursorType = Graphics::kMacCursorCustom;
+ 	_hotspotX = (uint16)offX;
+ 	_hotspotY = (uint16)offY;
+-	// Returned value will be a list of two multiplexed cast member IDs
++	// Retain the requested IDs for comparison with subsequent cursor calls.
+ 	_cursorResId = Datum();
+ 	_cursorResId.type = ARRAY;
+ 	_cursorResId.u.farr = new FArray();
+-	_cursorResId.u.farr->arr.push_back(Datum(cursorId.toMultiplex()));
+-	_cursorResId.u.farr->arr.push_back(Datum(maskId.toMultiplex()));
++	_cursorResId.u.farr->arr.push_back(Datum(requestedCursor.toMultiplex()));
++	_cursorResId.u.farr->arr.push_back(Datum(requestedMask.toMultiplex()));
+ 
+ }
+ 
 diff --git a/engines/director/detection_tables.h b/engines/director/detection_tables.h
 index 076d5d4123b8b41ee7af27b86f525cc8cd625e04..cb73ac388ef7d7bc83925086d7c6841bba3f4a1e 100644
 --- a/engines/director/detection_tables.h

@@ -9,6 +9,7 @@ param(
     [string]$ExtraPath,
     [string[]]$ExpectedMovie = @(),
     [string[]]$ExpectedScreenshot = @(),
+    [string[]]$ExpectedCursor = @(),
     [switch]$ExtendIdle,
     [switch]$DumpScripts,
     [ValidateRange(1, 1800)][int]$TimeoutSeconds = 120
@@ -40,9 +41,13 @@ if ($LASTEXITCODE -ne 0) {
     throw "Could not prepare the replay. Run directory: $run"
 }
 
+$debugFlags = 'events,eventrec'
+if ($ExpectedCursor.Count) {
+    $debugFlags += ',images'
+}
 $arguments = @(
     "--config=`"$config`"", "--savepath=`"$run`"", "--screenshotpath=`"$run`"",
-    '--gfx-mode=surfacesdl', '--debuglevel=2', '--debugflags=events,eventrec',
+    '--gfx-mode=surfacesdl', '--debuglevel=2', "--debugflags=$debugFlags",
     '--record-mode=fast_playback', "--record-file-name=$record", 'noir-win-it'
 )
 if ($ExtraPath) {
@@ -99,6 +104,26 @@ if ($nextMovie -ne $ExpectedMovie.Count) {
 foreach ($name in $ExpectedScreenshot) {
     if ([IO.Path]::GetFileName($name) -ne $name -or !(Test-Path -LiteralPath (Join-Path $run $name) -PathType Leaf)) {
         throw "Missing screenshot $name. Run directory: $run"
+    }
+}
+if ($ExpectedCursor.Count) {
+    $cursorPattern = 'Cursor::readFromCast: setting cursor: member (\d+) of castLib (\d+), mask: member (\d+) of castLib (\d+)'
+    $nextCursor = 0
+    foreach ($match in (Select-String -LiteralPath $stdout -Pattern $cursorPattern)) {
+        $imageMember, $imageLib, $maskMember, $maskLib = $match.Matches[0].Groups[1..4].Value
+        $pair = "${imageLib}/${imageMember}:${maskLib}/${maskMember}"
+        if ($pair -eq $ExpectedCursor[$nextCursor]) {
+            $nextCursor++
+            if ($nextCursor -eq $ExpectedCursor.Count) {
+                break
+            }
+        }
+    }
+    if ($nextCursor -ne $ExpectedCursor.Count) {
+        throw "Expected cursor $($ExpectedCursor[$nextCursor]). Run directory: $run"
+    }
+    if (Select-String -LiteralPath $stderr -Pattern 'Cursor::readFromCast: (No bitmap cast for cursor|Invalid bitmap mask)' -Quiet) {
+        throw "A cursor bitmap could not be resolved. Run directory: $run"
     }
 }
 "PASS: Replay reached EOF and produced the expected evidence. Run directory: $run"

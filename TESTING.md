@@ -151,6 +151,14 @@ Usare quel salvataggio con `devtools/noir/warehouse-to-harbor.scenario`. Il repl
 
 Incorporare il salvataggio del porto in `devtools/noir/harbor-to-cargo.scenario`. Attendere, nell'ordine, `CS630.DIR` e `CS631.DIR`, e le catture `cargo-after-load.png` e `cargo-entry.png`. La cattura `cargo-after-load.png` coincide byte per byte con `harbor-saved.png`. Il percorso prosegue sulla nave e F8 salva al frame 4 del filmato `CS631.DIR` (ID 51), con le tre voci del diario e gli oggetti precedenti. È stato ripetuto anche il ripristino del camion prima dell'accesso alla finestra.
 
+### Puntatore nell’ufficio
+
+Con la baseline di 200 secondi, `noir-cursor-office.scenario` passa dal puntatore normale alla freccia di avanzamento, alla lente sull’interfono, alla freccia di ritorno e alla mano sopra la torcia. Passare a `Run-HeadlessReplay.ps1` il parametro `-ExpectedCursor '2/26:2/27','2/20:2/21','2/29:2/30','2/23:2/24'`. Ogni valore indica `libreria/membro:libreria/maschera`. Il runner verifica l’ordine dei cursori e l’assenza di errori per le loro bitmap. Il replay raccoglie la torcia con lo script originale e salva al frame 313 di `JO001002.DIR` con `gGamePlay=2`, `gGotFlash=1` e la voce 72 del diario.
+
+A parità di replay, la build precedente ha segnalato 1.170 richieste di bitmap irrisolte. La build corretta ha risolto tutte le richieste. Una build diagnostica ha rilevato l’invio al backend di quattro cursori visibili e distinti da 16 × 16, ciascuno con il proprio punto attivo e pixel trasparenti. Le normali catture del recorder mostrano la scena. I cursor bitmap e i salvataggi della prova restano locali. Il salvataggio della torcia è identico prima e dopo la correzione.
+
+`noir-cursor-difficulty.scenario` verifica la lente sull’interfono in modalità media, seleziona la modalità difficile con il comando nativo e ripete il passaggio sullo stesso punto. Dopo il cambio, il log mostra le frecce di navigazione e la lente scompare secondo lo script originale. F8 registra `gGamePlay=3`.
+
 ### Torcia nell’ufficio
 
 Con la baseline da 200 secondi, `devtools/noir/office-flashlight-drawer.scenario` apre il cassetto e salva al frame 309 di `JO001002.DIR`. Incorporare quel file in `devtools/noir/office-flashlight-pickup.scenario`. Dopo F7 il clic sulla torcia attiva lo script 187. Il salvataggio successivo è al frame 301, con `gGotFlash=1` e la voce 72 nel diario. Il tentativo di ritiro durante la prima visita al cassetto non ha eseguito lo script 187. Il replay verificato lo esegue dopo il caricamento.

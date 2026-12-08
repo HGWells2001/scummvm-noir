@@ -24,6 +24,10 @@ Lo script di salvataggio in `SHARED.CST` scrive parole delimitate da spazi. L'in
 
 Al caricamento in un altro filmato, `hLoad` passa a Director un numero di frame assoluto. `CS630.DIR` avanza di quattro fotogrammi in `startMovie` durante l'entrata ordinaria. Il replay salvato al frame 5 riprendeva al frame 9. Applicando il frame assoluto dopo `startMovie` per il caricamento nativo, il replay ripristina la stessa immagine salvata.
 
+## Cursori dell’edizione italiana
+
+`hMCursor` chiede coppie di bitmap immagine e maschera con i numeri del vecchio cast. Le bitmap sono nella libreria esterna `Shared`, in triplette che contengono sprite da tastiera, immagine del mouse e maschera. La lente richiesta come 317/318 corrisponde a 20/21, la mano da 320/321 a 23/24 e la freccia di avanzamento da 323/324 a 26/27. Gli originali `SHARED.CST` dei due CD hanno lo stesso hash. Director applica la traduzione solo alle coppie dei cursori dell’edizione Windows italiana di Noir e usa la decodifica ordinaria delle bitmap e il punto di registrazione del cast. Lo script originale continua a decidere quale cursore usare su ciascuna area.
+
 ## Frame e script dello score
 
 `devtools/noir/inspect-director-score.py` elenca le etichette e l'identificatore dello script principale dei filmati Director 5 non compressi di Noir. L'`imap` punta a `mmap` (offset assoluto a 24 nel file). Le risorse `VWLB` e `VWSC` si trovano tramite la tabella `mmap`. Le strutture interne dello score usano l'ordine big-endian anche quando l'archivio `XFIR` usa little-endian. `VWLB` associa un numero di frame all'offset di un'etichetta. `VWSC` contiene aggiornamenti parziali. I byte 0–3 del canale principale conservano gli identificatori di cast e script. Lo strumento legge il file in sola lettura e produce etichette e numeri. Il risultato va verificato durante il replay nei frame che condividono uno script di transizione.
