@@ -34,6 +34,7 @@
 #include "noir/types.h"
 #include "graphics/macgui/macwindowmanager.h"
 #include "gui/filebrowser-dialog.h"
+#include "gui/widgets/list.h"
 
 #include "noir/director.h"
 #include "noir/movie.h"
@@ -993,6 +994,26 @@ Common::Path findAudioPath(const Common::String &path, bool currentFolder, bool 
 	return result;
 }
 
+class NoirSaveDialog : public GUI::FileBrowserDialog {
+public:
+	NoirSaveDialog(const char *title, const char *mask, const char *initialFilename, const Common::String &prefix)
+		: GUI::FileBrowserDialog(title, "txt", GUI::kFBModeSave, mask, initialFilename), _prefix(prefix) {}
+
+	void handleCommand(GUI::CommandSender *sender, uint32 cmd, uint32 data) override {
+		// Normalize before FileBrowserDialog checks whether the destination already exists.
+		const uint32 chooseCmd = 'Chos'; // FileBrowserDialog's Choose button
+		if (cmd == chooseCmd || cmd == GUI::kListItemActivatedCmd || cmd == GUI::kListItemDoubleClickedCmd) {
+			Common::String filename = _fileName->getEditString().encode();
+			if (!filename.empty() && !filename.hasPrefixIgnoreCase(_prefix))
+				_fileName->setEditString(_prefix + filename);
+		}
+		GUI::FileBrowserDialog::handleCommand(sender, cmd, data);
+	}
+
+private:
+	const Common::String _prefix;
+};
+
 Common::String getFileNameFromModal(bool save, const Common::String &suggested, const Common::String &title, const char *ext) {
 	Common::String prefix = savePrefix();
 	Common::String mask = prefix + "*";
@@ -1009,8 +1030,11 @@ Common::String getFileNameFromModal(bool save, const Common::String &suggested, 
 		}
 	}
 	Common::String initialFilename = save ? Common::lastPathComponent(suggested, g_director->_dirSeparator) : suggested;
-	GUI::FileBrowserDialog browser(title.c_str(), "txt", save ? GUI::kFBModeSave : GUI::kFBModeLoad,
-		mask.c_str(), initialFilename.c_str(), save ? prefix : Common::String());
+	if (save) {
+		NoirSaveDialog browser(title.c_str(), mask.c_str(), initialFilename.c_str(), prefix);
+		return browser.runModal() > 0 ? browser.getResult() : Common::String();
+	}
+	GUI::FileBrowserDialog browser(title.c_str(), "txt", GUI::kFBModeLoad, mask.c_str(), initialFilename.c_str());
 	if (browser.runModal() <= 0) {
 		return Common::String();
 	}

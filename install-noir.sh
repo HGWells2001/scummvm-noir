@@ -21,7 +21,5 @@ if [[ -e "$checkout/engines/noir" ]]; then
     exit 1
 fi
 
-git -C "$checkout" apply --check "$package/integration/scummvm-common.patch"
 cp -R -- "$package/engines/noir" "$checkout/engines/noir"
-git -C "$checkout" apply "$package/integration/scummvm-common.patch"
 echo "Installed engines/noir. Enable it with --enable-engine=noir."

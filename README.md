@@ -17,7 +17,7 @@ cd scummvm/noir-build
 make -j8
 ```
 
-Lo script installa i sorgenti in `engines/noir` e applica le modifiche condivise alla gestione delle finestre e al selettore dei salvataggi. Per includere gli altri motori, configurare ScummVM con la propria selezione di motori e aggiungere `--enable-engine=noir`.
+Lo script copia il modulo in `engines/noir`. Per includere gli altri motori, configurare ScummVM con la propria selezione di motori e aggiungere `--enable-engine=noir`.
 
 Per aggiungere esplicitamente la voce del modulo Noir al launcher, usare l’eseguibile appena compilato e sostituire il percorso con quello dei dati originali.
 

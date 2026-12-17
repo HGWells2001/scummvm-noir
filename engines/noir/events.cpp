@@ -52,6 +52,29 @@ bool DirectorEngine::pollEvent(Common::Event &event) {
 	return g_system->getEventManager()->pollEvent(event);
 }
 
+bool DirectorEngine::dispatchWindowEvent(Common::Event &event) {
+	if (event.type != Common::EVENT_KEYDOWN || _wm->getLockedWidget())
+		return _wm->processEvent(event);
+
+	// Hidden Lingo windows remain registered with the window manager. Route keys
+	// to the visible foreground window or the stage, keeping menu shortcuts
+	// and normal text-widget handling in the window manager.
+	Graphics::MacWindow *target = _stage->getMacWindow();
+	const int activeId = _wm->getActiveWindow();
+	for (Window *window : _windowList) {
+		if (window->getId() == activeId && window->getMacWindow()->isVisible()) {
+			target = window->getMacWindow();
+			break;
+		}
+	}
+
+	_wm->setLockedWidget(target);
+	const bool handled = _wm->processEvent(event);
+	if (_wm->getLockedWidget() == target)
+		_wm->setLockedWidget(nullptr);
+	return handled;
+}
+
 bool DirectorEngine::processSysEvents(bool captureClick, bool skipWindowManager) {
 	debugC(9, kDebugEvents, "\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
 	debugC(9, kDebugEvents, "@@@@   Processing events");
@@ -78,7 +101,7 @@ bool DirectorEngine::processSysEvents(bool captureClick, bool skipWindowManager)
 			}
 		}
 
-		if (skipWindowManager || !_wm->processEvent(event)) {
+		if (skipWindowManager || !dispatchWindowEvent(event)) {
 			// We only want to handle these events if the event
 			// wasn't handled by the window manager.
 			switch (event.type) {
