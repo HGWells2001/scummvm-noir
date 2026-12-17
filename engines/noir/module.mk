@@ -248,13 +248,6 @@ MODULE_OBJS += \
 
 endif
 
-# HACK: Skip this when including the file for detection objects.
-ifeq "$(LOAD_RULES_MK)" "1"
-noir-grammar:
-	`brew --prefix flex`/bin/flex engines/noir/lingo/lingo-lex.l
-	`brew --prefix bison`/bin/bison -dv engines/noir/lingo/lingo-gr.y
-endif
-
 # This module can be built as a plugin
 ifeq ($(ENABLE_NOIR), DYNAMIC_PLUGIN)
 PLUGIN := 1

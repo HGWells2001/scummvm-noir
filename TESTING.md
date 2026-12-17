@@ -4,7 +4,9 @@
 
 L’installazione con `install-noir.sh` è stata provata su un checkout pulito della revisione indicata nel README. Una build Windows con `--disable-all-engines --enable-engine=noir --disable-detection-full` registra il solo motore `noir`, rileva `noir:noir` come Windows/Italian e supera i 424 test standard. Un collegamento rilocabile di entrambi gli archivi dei motori ha verificato l’assenza di simboli duplicati tra Noir e Director.
 
-Per riprodurre gli scenari di Event Recorder con il nuovo modulo, aggiungere la relativa patch, compilare con `--enable-eventrecorder` e usare una configurazione e una baseline con `engineid=noir`. Il target di prova resta `noir-win-it`. Il replay F7 ha caricato un salvataggio dei crediti prodotto dalla versione integrata in Director. Il PNG ottenuto ha SHA-256 `2F668F8E7BD274A9A25386A72EE28556829DFCD6E3DBD1582F4F22F2F5CB0308`, identico alla cattura della versione precedente.
+Per riprodurre gli scenari di Event Recorder con il nuovo modulo, aggiungere la relativa patch, compilare con `--enable-eventrecorder` e usare una configurazione e una baseline con `engineid=noir`. Il target di prova resta `noir-win-it`. Il replay F7 ha caricato un salvataggio dei crediti prodotto dalla versione integrata in Director. Il PNG ottenuto ha SHA-256 `2F668F8E7BD274A9A25386A72EE28556829DFCD6E3DBD1582F4F22F2F5CB0308`, identico alla cattura della versione precedente. Il replay del cassetto ha verificato frecce, lente e mano, poi ha raccolto la torcia e scritto un salvataggio a difficoltà media identico a quello della build precedente.
+
+Il replay del finale ha caricato il salvataggio del giornale con sei esiti positivi, avviato il filmato e raggiunto i titoli di coda. La cattura conclusiva ha lo stesso SHA-256 riportato sopra.
 
 La prova di base su ScummVM 2026.3.0 ha restituito «unknown game variant» per la cartella italiana. La build con la patch riconosce automaticamente il gioco come `director:noir` con `Windows/Italian`. Il percorso verificato usa le risorse originali.
 
