@@ -27,8 +27,6 @@ Per aggiungere esplicitamente la voce del modulo Noir al launcher, usare l’ese
 
 Una voce aggiunta in precedenza con la versione integrata in Director conserva il suo identificatore di motore `director`. Se si usa un nuovo nome di destinazione nel launcher, il prefisso dei salvataggi segue quel nome.
 
-## Provenienza e verifiche
+## Provenienza e licenza
 
-Il runtime incorporato deriva dal checkout Director di ScummVM alla revisione di sviluppo `6f6b9b099cd`. Il modulo ha una registrazione separata e una tabella di rilevamento per l’edizione italiana. Per le prove in background, il pacchetto contiene gli scenari e la patch opzionale di Event Recorder.
-
-Le patch in [patches](patches) conservano il percorso di compilazione precedente, in cui il gioco viene eseguito dal motore Director generico. Le verifiche e le attività aperte sono documentate in [TESTING.md](TESTING.md) e [TODO.md](TODO.md). [Attribuzioni](COPYRIGHT) · [Licenza](COPYING)
+Il runtime incorporato deriva dal checkout Director di ScummVM alla revisione di sviluppo `6f6b9b099cd`. [Attribuzioni](COPYRIGHT) · [Licenza](COPYING)

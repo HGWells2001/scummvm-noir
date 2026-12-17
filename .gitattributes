@@ -1,4 +1,2 @@
-patches/*.patch text eol=lf -whitespace
-*.scenario text eol=lf
 install-noir.sh text eol=lf
 integration/*.patch text eol=lf -whitespace

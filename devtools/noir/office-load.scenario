@@ -1,9 +1,0 @@
-# Use the save written by office-save.scenario with splice --embed-save.
-193000 click 470 325
-194000 shot office-before-load
-194500 modal on
-195000 key f7
-196000 shotov office-load-form
-196500 click 175 125
-197000 click 218 403
-199000 shot office-after-load

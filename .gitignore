@@ -1,8 +1,0 @@
-__pycache__/
-/noir-build/
-/dumps/
-*.iso
-*.bin
-*.exe
-*.log
-*.pcm
