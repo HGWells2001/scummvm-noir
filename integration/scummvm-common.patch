@@ -1,0 +1,94 @@
+diff --git a/graphics/macgui/macwindowmanager.cpp b/graphics/macgui/macwindowmanager.cpp
+index 69c82ab5b4994d244ea5d222e159712a437fa76c..c53f89e6078032554d575baff79d35776623bd01 100644
+--- a/graphics/macgui/macwindowmanager.cpp
++++ b/graphics/macgui/macwindowmanager.cpp
+@@ -1196,6 +1196,8 @@ bool MacWindowManager::processEvent(Common::Event &event) {
+ 		BaseMacWindow *w = *it;
+ 		if (_lockedWidget != nullptr && w != _lockedWidget)
+ 			continue;
++		if (event.type == Common::EVENT_KEYDOWN && !w->isVisible())
++			continue;
+ 		if (w->hasAllFocus() || (event.type == Common::EVENT_KEYDOWN) ||
+ 				(w->isVisible() && w->getDimensions().contains(event.mouse.x, event.mouse.y))) {
+ 			if ((event.type == Common::EVENT_LBUTTONDOWN || event.type == Common::EVENT_LBUTTONUP) && (!_backgroundWindow || w != _backgroundWindow))
+diff --git a/gui/filebrowser-dialog.cpp b/gui/filebrowser-dialog.cpp
+index 88f690c0e5e95116d2ee22aabbc421a59db26028..1e165a5e8ff2a9256d1a18731bf0040876fc3a19 100644
+--- a/gui/filebrowser-dialog.cpp
++++ b/gui/filebrowser-dialog.cpp
+@@ -38,8 +38,9 @@ enum {
+ 	kChooseCmd = 'Chos'
+ };
+ 
+-FileBrowserDialog::FileBrowserDialog(const char *title, const char *fileExtension, int mode, const char *fileMask, const char *initialFilename)
+-	: Dialog("FileBrowser"), _mode(mode), _fileExt(fileExtension) {
++FileBrowserDialog::FileBrowserDialog(const char *title, const char *fileExtension, int mode, const char *fileMask,
++		const char *initialFilename, const Common::String &filePrefix)
++	: Dialog("FileBrowser"), _fileExt(fileExtension), _filePrefix(filePrefix), _mode(mode) {
+ 
+ 	if (fileMask == NULL) {
+ 		_fileMask = "*.";
+@@ -82,7 +83,7 @@ void FileBrowserDialog::handleCommand(CommandSender *sender, uint32 cmd, uint32
+ 		if (_fileName->getEditString().empty())
+ 			break;
+ 
+-		normalieFileName();
++		normalizeFileName();
+ 
+ 		if (!isProceedSave())
+ 			break;
+@@ -95,7 +96,7 @@ void FileBrowserDialog::handleCommand(CommandSender *sender, uint32 cmd, uint32
+ 		break;
+ 	case kListItemActivatedCmd:
+ 	case kListItemDoubleClickedCmd:
+-		normalieFileName();
++		normalizeFileName();
+ 
+ 		if (!isProceedSave())
+ 			break;
+@@ -108,13 +109,13 @@ void FileBrowserDialog::handleCommand(CommandSender *sender, uint32 cmd, uint32
+ 	}
+ }
+ 
+-void FileBrowserDialog::normalieFileName() {
++void FileBrowserDialog::normalizeFileName() {
+ 	Common::String filename = Common::convertFromU32String(_fileName->getEditString());
+-
+-	if (filename.matchString(_fileMask, true))
+-		return;
+-
+-	_fileName->setEditString(filename + "." + _fileExt);
++	if (!_filePrefix.empty() && !filename.hasPrefixIgnoreCase(_filePrefix))
++		filename = _filePrefix + filename;
++	if (!filename.matchString(_fileMask, true))
++		filename += "." + _fileExt;
++	_fileName->setEditString(filename);
+ }
+ 
+ 
+diff --git a/gui/filebrowser-dialog.h b/gui/filebrowser-dialog.h
+index c94f33d3feaa81387ca79754ad4ef98cad0034e0..4b6cd436c9ccf7900fd2a91f76373a17e01fb29a 100644
+--- a/gui/filebrowser-dialog.h
++++ b/gui/filebrowser-dialog.h
+@@ -38,7 +38,8 @@ enum {
+ 
+ class FileBrowserDialog : public Dialog {
+ public:
+-	FileBrowserDialog(const char *title, const char *fileExtension, int mode, const char *fileMask = NULL, const char *initialFilename = NULL);
++	FileBrowserDialog(const char *title, const char *fileExtension, int mode, const char *fileMask = NULL,
++		const char *initialFilename = NULL, const Common::String &filePrefix = Common::String());
+ 
+ 	void open() override;
+ 
+@@ -51,10 +52,11 @@ protected:
+ 	ListWidget	   *_fileList;
+ 	Common::String _fileMask;
+ 	Common::String _fileExt;
++	Common::String _filePrefix;
+ 	int            _mode;
+ 
+ 	void updateListing();
+-	void normalieFileName();
++	void normalizeFileName();
+ 	bool isProceedSave();
+ };
+ 

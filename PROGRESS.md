@@ -2,6 +2,8 @@
 
 Stato **INCOMPLETO**. Il supporto sperimentale dell’edizione Windows italiana usa il runtime Director 5. La build riconosce i dati originali e riproduce l’introduzione, l’ufficio e una partita in modalità facile fino al finale positivo e ai crediti. I salvataggi originali della sequenza registrano la conclusione di Charlie, Pegasus, Max, Watkins, Alicia e Agnes.
 
+Il modulo `engines/noir` incorpora il runtime Director e si registra separatamente come `noir:noir`. L’installazione su un checkout di ScummVM pulito, la compilazione con Director disabilitato, il rilevamento dell’edizione italiana e il caricamento di un salvataggio precedente sono verificati.
+
 ## Build e verifiche
 
 Il 7 dicembre 2026 sono riuscite entrambe le build Windows, standard e con Event Recorder, alla revisione di sviluppo `00789f6adc1`. La suite standard passa con 424 test. Il recorder usa SDL con driver fittizi per riprodurre le sequenze in background. La prima parte dell’introduzione ha prodotto audio stereo a 44,1 kHz nel mixer. Una build diagnostica ha decodificato tutti i 61 filmati installati, per 35.072 fotogrammi. Una prova separata del finale ha verificato la corrispondenza di cinque campioni audio con la traccia originale.

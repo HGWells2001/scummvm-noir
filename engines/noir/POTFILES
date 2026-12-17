@@ -1,0 +1,4 @@
+engines/noir/events.cpp
+engines/noir/metaengine.cpp
+engines/noir/lingo/lingo-builtins.cpp
+engines/noir/lingo/xlibs/j/jitdraw3.cpp
